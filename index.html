@@ -1,0 +1,1903 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Chemistry-Quiz App</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,600&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.75rem; }
+      * { box-sizing: border-box; }
+      :root{
+        --ink:#3c3358;
+        --ink-soft:#6f6395;
+        --card:#ffffff;
+        --card-2:#fdfaff;
+        --line:#e7ddf7;
+        --pink:#ff6fa5;
+        --pink-soft:#ffe3ef;
+        --mint:#22bfa0;
+        --mint-soft:#dcf7f0;
+        --sky:#3aa7e8;
+        --sky-soft:#e0f2fd;
+        --peach:#ff9f43;
+        --peach-soft:#ffedd8;
+        --lav:#8b7ff0;
+        --lav-soft:#eae7ff;
+        --red:#f0564f;
+        --red-soft:#ffe4e2;
+        --green:#1faa74;
+        --green-soft:#dcf7ea;
+        --shadow:0 14px 34px rgba(96,72,168,.14);
+        --shadow-sm:0 6px 16px rgba(96,72,168,.12);
+        --radius:22px;
+        --bg-grad:linear-gradient(160deg,#ffeef7 0%,#eef7ff 38%,#eafaf3 72%,#fff6e3 100%);
+      }
+      html[data-theme="dark"]{
+        --ink:#f3efff;
+        --ink-soft:#b9aede;
+        --card:#2a2149;
+        --card-2:#332861;
+        --line:#4a3d7d;
+        --pink-soft:#4a2440;
+        --mint-soft:#173f3a;
+        --sky-soft:#173550;
+        --peach-soft:#4a3418;
+        --lav-soft:#372f63;
+        --red-soft:#4d2426;
+        --green-soft:#17402f;
+        --shadow:0 14px 34px rgba(0,0,0,.45);
+        --shadow-sm:0 6px 16px rgba(0,0,0,.4);
+        --bg-grad:linear-gradient(160deg,#191233 0%,#141c3d 45%,#10262e 80%,#241a3d 100%);
+      }
+      html{ scroll-behavior:smooth; }
+      body{
+        margin:0; font-family:"Nunito",system-ui,sans-serif; color:var(--ink);
+        background:var(--bg-grad); background-attachment:fixed; min-height:100vh;
+        transition:color .4s ease;
+      }
+      h1,h2,h3,.display{ font-family:"Fredoka","Nunito",sans-serif; }
+      button{ font-family:inherit; cursor:pointer; }
+      input{ font-family:inherit; }
+
+      /* ---------- floating bubbles backdrop ---------- */
+      .bubbles{ position:fixed; inset:0; overflow:hidden; pointer-events:none; z-index:0; }
+      .bubbles span{
+        position:absolute; bottom:-70px; border-radius:50%;
+        background:radial-gradient(circle at 32% 30%, rgba(255,255,255,.98), rgba(255,255,255,.35) 42%, rgba(139,127,240,.28) 72%);
+        border:2px solid rgba(139,127,240,.55);
+        box-shadow:inset -3px -3px 8px rgba(58,167,232,.28), 0 0 10px rgba(139,127,240,.22);
+        animation:rise linear infinite; opacity:.92;
+      }
+      .bubbles span:nth-child(3n){ background:radial-gradient(circle at 32% 30%, rgba(255,255,255,.98), rgba(255,227,239,.5) 45%, rgba(255,111,165,.30) 75%); border-color:rgba(255,111,165,.60); box-shadow:inset -3px -3px 8px rgba(255,111,165,.25), 0 0 10px rgba(255,111,165,.22); }
+      .bubbles span:nth-child(4n){ background:radial-gradient(circle at 32% 30%, rgba(255,255,255,.98), rgba(220,247,240,.55) 45%, rgba(34,191,160,.32) 75%); border-color:rgba(34,191,160,.60); box-shadow:inset -3px -3px 8px rgba(34,191,160,.25), 0 0 10px rgba(34,191,160,.22); }
+      .bubbles span:nth-child(5n){ background:radial-gradient(circle at 32% 30%, rgba(255,255,255,.98), rgba(224,242,253,.55) 45%, rgba(58,167,232,.32) 75%); border-color:rgba(58,167,232,.62); }
+      html[data-theme="dark"] .bubbles span{ opacity:.55; border-color:rgba(255,255,255,.55); box-shadow:inset -3px -3px 8px rgba(255,255,255,.18), 0 0 12px rgba(255,255,255,.14); }
+      @media (max-width:640px){
+        .bubbles span{ opacity:1; border-width:2.5px; }
+        html[data-theme="dark"] .bubbles span{ opacity:.7; }
+      }
+      /* ---------- loading screen ---------- */
+      #appLoader{ position:fixed; inset:0; z-index:999; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px; background:var(--bg-grad); transition:opacity .55s ease, visibility .55s; }
+      #appLoader.hide{ opacity:0; visibility:hidden; pointer-events:none; }
+      .loader-tube-wrap{ position:relative; width:150px; height:210px; }
+      .loader-bubble{ position:absolute; border-radius:50%; background:radial-gradient(circle at 35% 30%, #fff, rgba(255,255,255,.35)); border:1.5px solid rgba(255,255,255,.75); animation:loaderRise ease-in infinite; opacity:0; }
+      @keyframes loaderRise{ 0%{ transform:translateY(0) scale(.7); opacity:0; } 18%{ opacity:1; } 100%{ transform:translateY(-118px) scale(1.15); opacity:0; } }
+      .loader-escape{ position:absolute; border-radius:50%; background:radial-gradient(circle at 35% 30%, #fff, rgba(255,255,255,.3)); border:1.5px solid rgba(255,255,255,.7); animation:loaderEscape ease-in infinite; opacity:0; }
+      @keyframes loaderEscape{ 0%{ transform:translateY(0) translateX(0) scale(.6); opacity:0; } 20%{ opacity:1; } 100%{ transform:translateY(-72px) translateX(10px) scale(1.25); opacity:0; } }
+      .loader-text{ font-family:"Fredoka","Nunito",sans-serif; font-size:1.55rem; font-weight:700; letter-spacing:.04em; color:var(--ink); }
+      .loader-text .dots::after{ content:""; animation:loaderDots 1.2s steps(4) infinite; }
+      @keyframes loaderDots{ 0%{ content:""; } 25%{ content:"."; } 50%{ content:".."; } 75%{ content:"..."; } }
+      .loader-sub{ font-weight:800; color:var(--ink-soft); font-size:.92rem; margin-top:-10px; text-align:center; padding:0 20px; }
+      .loader-fizz{ animation:loaderShake 1.6s ease-in-out infinite; transform-origin:50% 90%; }
+      @keyframes loaderShake{ 0%,100%{ transform:rotate(-1.2deg);} 50%{ transform:rotate(1.2deg);} }
+      @keyframes rise{
+        0%{ transform:translateY(0) translateX(0) scale(1); }
+        50%{ transform:translateY(-55vh) translateX(14px) scale(1.04); }
+        100%{ transform:translateY(-112vh) translateX(-10px) scale(1); }
+      }
+      .starfield{ position:fixed; inset:0; pointer-events:none; z-index:0; opacity:0; transition:opacity .6s; }
+      html[data-theme="dark"] .starfield{ opacity:1; }
+      .starfield i{ position:absolute; width:3px; height:3px; border-radius:50%; background:#fff; animation:twinkle 2.6s ease-in-out infinite; }
+      @keyframes twinkle{ 0%,100%{ opacity:.15; transform:scale(.7);} 50%{ opacity:1; transform:scale(1.25);} }
+
+      /* ---------- theme switch sweep (sun / moon crossing the screen) ---------- */
+      .theme-sweep{ position:fixed; inset:0; z-index:900; overflow:hidden; pointer-events:none; opacity:0; visibility:hidden; }
+      .theme-sweep.is-playing{ opacity:1; visibility:visible; }
+      .theme-sweep .sweep-bg{ position:absolute; inset:0; opacity:0; }
+      .theme-sweep.to-light .sweep-bg{ background:linear-gradient(115deg, rgba(126,203,242,.38), rgba(255,236,170,.48) 55%, rgba(255,255,255,.18)); animation:sweepBg 1.6s ease forwards; }
+      .theme-sweep.to-dark .sweep-bg{ background:linear-gradient(115deg, rgba(10,14,48,.58), rgba(31,36,92,.48) 55%, rgba(10,10,30,.38)); animation:sweepBg 1.6s ease forwards; }
+      @keyframes sweepBg{ 0%{ opacity:0; } 18%{ opacity:1; } 72%{ opacity:1; } 100%{ opacity:0; } }
+      .sweep-sun{
+        position:absolute; top:15%; left:0; width:96px; height:96px; margin-left:-130px; border-radius:50%; opacity:0;
+        background:radial-gradient(circle at 38% 35%, #fffbe6, #ffe66d 45%, #ffb52e 78%);
+        box-shadow:0 0 32px 12px rgba(255,205,50,.78), 0 0 84px 34px rgba(255,180,40,.38);
+      }
+      .sweep-sun::before{
+        content:""; position:absolute; inset:-30px; border-radius:50%;
+        background:conic-gradient(from 0deg, transparent 0 10deg, rgba(255,190,40,.95) 10deg 16deg, transparent 16deg 45deg, rgba(255,190,40,.95) 45deg 51deg, transparent 51deg 90deg, rgba(255,190,40,.95) 90deg 96deg, transparent 96deg 135deg, rgba(255,190,40,.95) 135deg 141deg, transparent 141deg 180deg, rgba(255,190,40,.95) 180deg 186deg, transparent 186deg 225deg, rgba(255,190,40,.95) 225deg 231deg, transparent 231deg 270deg, rgba(255,190,40,.95) 270deg 276deg, transparent 276deg 315deg, rgba(255,190,40,.95) 315deg 321deg, transparent 321deg 360deg);
+        -webkit-mask:radial-gradient(circle, transparent 56%, #000 58%); mask:radial-gradient(circle, transparent 56%, #000 58%);
+        animation:spin 2.4s linear infinite;
+      }
+      .sweep-sun::after{ content:""; position:absolute; inset:14px 18px auto auto; width:22px; height:14px; border-radius:50%; background:rgba(255,255,255,.55); filter:blur(2px); }
+      .theme-sweep.to-light .sweep-sun{ animation:celestialTravel 1.6s cubic-bezier(.3,.7,.3,1) forwards; }
+      .sweep-moon{
+        position:absolute; top:15%; left:0; width:88px; height:88px; margin-left:-130px; border-radius:50%; opacity:0;
+        background:
+          radial-gradient(circle at 64% 62%, rgba(160,168,205,.55) 0 9px, transparent 10px),
+          radial-gradient(circle at 36% 42%, rgba(160,168,205,.5) 0 6px, transparent 7px),
+          radial-gradient(circle at 56% 28%, rgba(160,168,205,.45) 0 5px, transparent 6px),
+          radial-gradient(circle at 38% 34%, #fffef2, #fdf6c8 52%, #f3e6a0 82%, #e6d488);
+        box-shadow:0 0 30px 12px rgba(255,244,180,.72), 0 0 78px 30px rgba(210,220,255,.34), inset -12px -8px 0 rgba(214,198,130,.35);
+      }
+      .theme-sweep.to-dark .sweep-moon{ animation:celestialTravel 1.6s cubic-bezier(.3,.7,.3,1) forwards; }
+      @keyframes celestialTravel{
+        0%{ transform:translateX(0) translateY(20px) scale(.85); opacity:0; }
+        12%{ opacity:1; }
+        50%{ transform:translateX(calc(50vw + 65px)) translateY(-24px) scale(1.06); opacity:1; }
+        88%{ opacity:1; }
+        100%{ transform:translateX(calc(100vw + 260px)) translateY(12px) scale(.95); opacity:0; }
+      }
+      .sweep-star{ position:absolute; width:4px; height:4px; border-radius:50%; background:#fff; box-shadow:0 0 7px 1px rgba(255,255,255,.85); opacity:0; }
+      .sweep-star.big{ width:6px; height:6px; }
+      .theme-sweep.to-dark .sweep-star{ animation:sweepTwinkle 1.6s ease forwards; }
+      @keyframes sweepTwinkle{ 0%{ opacity:0; transform:scale(.5);} 22%{ opacity:1; transform:scale(1.35);} 48%{ opacity:.25; transform:scale(.8);} 72%{ opacity:1; transform:scale(1.2);} 100%{ opacity:0; transform:scale(.7);} }
+      .sweep-cloud{ position:absolute; border-radius:999px; opacity:0; }
+      .sweep-cloud::before,.sweep-cloud::after{ content:""; position:absolute; border-radius:50%; }
+      .sweep-cloud.light{ background:#fff; filter:drop-shadow(0 9px 15px rgba(110,165,220,.28)); }
+      .sweep-cloud.light::before,.sweep-cloud.light::after{ background:#fff; }
+      .sweep-cloud.dark{ background:#32365e; filter:drop-shadow(0 9px 15px rgba(0,0,0,.4)); }
+      .sweep-cloud.dark::before,.sweep-cloud.dark::after{ background:#32365e; }
+      .sweep-cloud.cl1{ width:132px; height:38px; top:23%; left:-190px; }
+      .sweep-cloud.cl1::before{ width:58px; height:58px; top:-28px; left:18px; }
+      .sweep-cloud.cl1::after{ width:42px; height:42px; top:-18px; left:64px; }
+      .sweep-cloud.cl2{ width:104px; height:30px; top:42%; left:-290px; transform:scale(.9); }
+      .sweep-cloud.cl2::before{ width:46px; height:46px; top:-22px; left:14px; }
+      .sweep-cloud.cl2::after{ width:34px; height:34px; top:-14px; left:50px; }
+      .sweep-cloud.cl3{ width:156px; height:42px; top:9%; left:-120px; transform:scale(.82); }
+      .sweep-cloud.cl3::before{ width:64px; height:64px; top:-30px; left:24px; }
+      .sweep-cloud.cl3::after{ width:48px; height:48px; top:-20px; left:78px; }
+      .sweep-cloud.cd1{ width:138px; height:40px; top:25%; left:-200px; }
+      .sweep-cloud.cd1::before{ width:60px; height:60px; top:-29px; left:20px; }
+      .sweep-cloud.cd1::after{ width:44px; height:44px; top:-19px; left:68px; }
+      .sweep-cloud.cd2{ width:110px; height:32px; top:46%; left:-310px; }
+      .sweep-cloud.cd2::before{ width:48px; height:48px; top:-23px; left:15px; }
+      .sweep-cloud.cd2::after{ width:36px; height:36px; top:-15px; left:54px; }
+      .sweep-cloud.cd3{ width:160px; height:44px; top:11%; left:-130px; }
+      .sweep-cloud.cd3::before{ width:66px; height:66px; top:-31px; left:26px; }
+      .sweep-cloud.cd3::after{ width:50px; height:50px; top:-21px; left:82px; }
+      .theme-sweep.to-light .sweep-cloud.light{ animation:cloudTravel 1.55s cubic-bezier(.25,.7,.3,1) forwards; }
+      .theme-sweep.to-dark .sweep-cloud.dark{ animation:cloudTravel 1.55s cubic-bezier(.25,.7,.3,1) forwards; }
+      .theme-sweep .sweep-cloud.dly1{ animation-delay:.07s !important; }
+      .theme-sweep .sweep-cloud.dly2{ animation-delay:.13s !important; }
+      @keyframes cloudTravel{
+        0%{ transform:translateX(0) translateY(6px); opacity:0; }
+        14%{ opacity:.97; }
+        55%{ transform:translateX(calc(55vw + 130px)) translateY(-8px); opacity:.97; }
+        88%{ opacity:.97; }
+        100%{ transform:translateX(calc(100vw + 340px)) translateY(4px); opacity:0; }
+      }
+      @media (max-width:640px){
+        .sweep-sun{ width:76px; height:76px; top:13%; }
+        .sweep-moon{ width:70px; height:70px; top:13%; }
+        .sweep-cloud.cl1,.sweep-cloud.cd1{ transform:scale(.82); }
+        .sweep-cloud.cl3,.sweep-cloud.cd3{ transform:scale(.68); }
+      }
+
+      .wrap{ position:relative; z-index:1; max-width:860px; margin:0 auto; padding:18px 16px 84px; }
+
+      /* ---------- top bar ---------- */
+      .topbar{ display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:8px; padding:6px 2px 12px; }
+      .brand{ display:flex; align-items:center; gap:8px; font-family:"Fredoka"; font-weight:600; font-size:.98rem; justify-self:start; min-width:0; }
+      .brand span{ white-space:nowrap; }
+      .brand .flaskmark{ width:34px; height:34px; flex:none; animation:bob 3.2s ease-in-out infinite; }
+      .admin-btn{
+        justify-self:center; min-height:0; height:32px; padding:5px 14px; border-radius:999px;
+        display:inline-flex; align-items:center; gap:6px; justify-content:center;
+        background:var(--card); color:var(--ink); border:2px solid var(--line); box-shadow:var(--shadow-sm);
+        font-weight:800; font-size:.78rem; line-height:1; white-space:nowrap;
+      }
+      .admin-btn:hover{ filter:brightness(1.03); transform:translateY(-1px); }
+      .admin-btn:focus-visible{ outline:3px solid var(--lav); outline-offset:2px; }
+      @media (max-width:640px){
+        .topbar{ gap:6px; }
+        .brand{ font-size:.80rem; gap:6px; }
+        .brand span{ white-space:normal; line-height:1.15; }
+        .brand .flaskmark{ width:28px; height:28px; }
+        .admin-btn{ height:28px; padding:4px 11px; font-size:.72rem; }
+      }
+      @keyframes bob{ 0%,100%{ transform:translateY(0) rotate(-3deg);} 50%{ transform:translateY(-5px) rotate(3deg);} }
+
+      /* ---------- day / night toggle ---------- */
+      .theme-toggle{
+        position:relative; width:68px; height:32px; min-height:0; flex:none; border:none; border-radius:999px;
+        overflow:hidden; padding:0; box-shadow:inset 0 0 0 2px rgba(255,255,255,.5), var(--shadow-sm);
+        background:linear-gradient(180deg,#7ecbf2,#bfe8ff);
+        transition:background .6s ease; justify-self:end;
+      }
+      html[data-theme="dark"] .theme-toggle{ background:linear-gradient(180deg,#131a3d,#2b3260); }
+      .theme-toggle .sun{
+        position:absolute; top:5px; left:7px; width:21px; height:21px; border-radius:50%;
+        background:radial-gradient(circle at 40% 38%, #fff3b0, #ffd93b 65%, #ffb52e);
+        box-shadow:0 0 10px 3px rgba(255,205,50,.75);
+        transition:transform .6s cubic-bezier(.6,-0.2,.3,1.3), opacity .4s;
+      }
+      .theme-toggle .sun::before,.theme-toggle .sun::after{
+        content:""; position:absolute; inset:-5px; border-radius:50%;
+        background:
+          conic-gradient(from 0deg, transparent 0 10deg, rgba(255,190,40,.9) 10deg 16deg, transparent 16deg 45deg, rgba(255,190,40,.9) 45deg 51deg, transparent 51deg 90deg, rgba(255,190,40,.9) 90deg 96deg, transparent 96deg 135deg, rgba(255,190,40,.9) 135deg 141deg, transparent 141deg 180deg, rgba(255,190,40,.9) 180deg 186deg, transparent 186deg 225deg, rgba(255,190,40,.9) 225deg 231deg, transparent 231deg 270deg, rgba(255,190,40,.9) 270deg 276deg, transparent 276deg 315deg, rgba(255,190,40,.9) 315deg 321deg, transparent 321deg 360deg);
+        -webkit-mask:radial-gradient(circle, transparent 58%, #000 60%); mask:radial-gradient(circle, transparent 58%, #000 60%);
+        animation:spin 14s linear infinite;
+      }
+      .theme-toggle .sun::after{ animation-duration:22s; animation-direction:reverse; opacity:.6; }
+      @keyframes spin{ to{ transform:rotate(360deg);} }
+      html[data-theme="dark"] .theme-toggle .sun{ transform:translateY(34px); opacity:0; }
+      .theme-toggle .cloud{
+        position:absolute; background:#fff; border-radius:999px; opacity:.95;
+        transition:transform .6s ease, opacity .4s;
+      }
+      .theme-toggle .cloud::before,.theme-toggle .cloud::after{ content:""; position:absolute; background:#fff; border-radius:50%; }
+      .theme-toggle .c1{ width:20px; height:7px; top:8px; left:26px; animation:drift 5s ease-in-out infinite; }
+      .theme-toggle .c1::before{ width:9px; height:9px; top:-5px; left:3px; }
+      .theme-toggle .c1::after{ width:7px; height:7px; top:-3px; left:11px; }
+      .theme-toggle .c2{ width:15px; height:5px; top:20px; left:8px; animation:drift 6.5s ease-in-out infinite reverse; transform:scale(.85); }
+      .theme-toggle .c2::before{ width:7px; height:7px; top:-3px; left:3px; }
+      .theme-toggle .c2::after{ width:5px; height:5px; top:-2px; left:8px; }
+      @keyframes drift{ 0%,100%{ margin-left:0;} 50%{ margin-left:5px;} }
+      html[data-theme="dark"] .theme-toggle .cloud{ transform:translateY(30px); opacity:0; }
+      .theme-toggle .moon{
+        position:absolute; top:5px; right:8px; width:20px; height:20px; border-radius:50%;
+        background:transparent; box-shadow:-6px 3px 0 0 #ffeeb0; transform:rotate(-18deg) translateY(32px); opacity:0;
+        transition:transform .6s cubic-bezier(.6,-0.2,.3,1.3), opacity .4s;
+        filter:drop-shadow(0 0 5px rgba(255,238,176,.8));
+      }
+      html[data-theme="dark"] .theme-toggle .moon{ transform:rotate(-18deg) translateY(0); opacity:1; }
+      .theme-toggle .tstar{ position:absolute; width:3px; height:3px; border-radius:50%; background:#fff; opacity:0; transition:opacity .4s; }
+      html[data-theme="dark"] .theme-toggle .tstar{ opacity:1; animation:twinkle 1.8s ease-in-out infinite; }
+      .theme-toggle .tstar.s1{ top:6px; left:11px; animation-delay:.1s; }
+      .theme-toggle .tstar.s2{ top:13px; left:23px; width:2px; height:2px; animation-delay:.7s; }
+      .theme-toggle .tstar.s3{ top:22px; left:13px; width:2px; height:2px; animation-delay:1.2s; }
+      .theme-toggle .tstar.s4{ top:8px; left:35px; width:2px; height:2px; animation-delay:.4s; }
+      @media (max-width:640px){
+        .theme-toggle{ width:60px; height:28px; }
+        .theme-toggle .sun{ width:18px; height:18px; top:5px; left:6px; }
+        .theme-toggle .moon{ width:17px; height:17px; top:5px; right:7px; }
+        .theme-toggle .c1{ top:7px; left:23px; }
+        .theme-toggle .c2{ top:17px; }
+      }
+      .theme-toggle:focus-visible{ outline:3px solid var(--lav); outline-offset:3px; }
+
+      /* ---------- screens ---------- */
+      .screen{ display:none; }
+      .screen.active{ display:block; animation:screenIn .45s cubic-bezier(.2,.8,.3,1) both; }
+      @keyframes screenIn{ from{ opacity:0; transform:translateY(16px) scale(.99);} to{ opacity:1; transform:none;} }
+
+      /* ---------- hero ---------- */
+      .hero{
+        position:relative; text-align:center; padding:30px 18px 26px; border-radius:28px;
+        background:var(--card); box-shadow:var(--shadow); overflow:hidden; border:2px solid var(--line);
+      }
+      .hero::before,.hero::after{
+        content:""; position:absolute; border-radius:50%; filter:blur(2px); opacity:.5;
+      }
+      .hero::before{ width:190px; height:190px; background:var(--pink-soft); top:-70px; left:-50px; }
+      .hero::after{ width:210px; height:210px; background:var(--sky-soft); bottom:-90px; right:-60px; }
+      html[data-theme="dark"] .hero::before, html[data-theme="dark"] .hero::after{ opacity:.35; }
+      .hero .labscene{ position:relative; z-index:1; display:flex; justify-content:center; gap:8px; margin-bottom:6px; }
+      .hero h1{ position:relative; z-index:1; margin:8px 0 6px; font-size:clamp(1.7rem,6vw,2.6rem); line-height:1.12; font-weight:700; }
+      .hero h1 .hl-pink{ color:var(--pink); } .hero h1 .hl-sky{ color:var(--sky); } .hero h1 .hl-mint{ color:var(--mint); }
+      .hero p.sub{ position:relative; z-index:1; margin:0 auto; max-width:520px; color:var(--ink-soft); font-weight:700; font-size:1.02rem; }
+      .hero .chips{ position:relative; z-index:1; display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:16px; }
+      .chip{ padding:7px 14px; border-radius:999px; font-weight:800; font-size:.85rem; }
+      .chip.p{ background:var(--pink-soft); color:var(--pink); }
+      .chip.m{ background:var(--mint-soft); color:var(--mint); }
+      .chip.s{ background:var(--sky-soft); color:var(--sky); }
+      .chip.o{ background:var(--peach-soft); color:var(--peach); }
+      html[data-theme="dark"] .chip{ color:var(--ink); }
+
+      .bubble-in-flask{ animation:fbub 1.6s ease-in infinite; }
+      @keyframes fbub{ 0%{ transform:translateY(0); opacity:0;} 25%{ opacity:1;} 100%{ transform:translateY(-26px); opacity:0;} }
+      .flame-flicker{ transform-origin:50% 100%; animation:flick .5s ease-in-out infinite alternate; }
+      @keyframes flick{ from{ transform:scaleY(.92) rotate(-1.5deg);} to{ transform:scaleY(1.08) rotate(1.5deg);} }
+      .swing{ transform-origin:50% 0; animation:swing 3.4s ease-in-out infinite; }
+      @keyframes swing{ 0%,100%{ transform:rotate(-4deg);} 50%{ transform:rotate(4deg);} }
+
+      /* ---------- how it works ---------- */
+      .howto{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:18px; }
+      .howto .step{
+        background:var(--card); border:2px solid var(--line); border-radius:18px; padding:16px 12px; text-align:center; box-shadow:var(--shadow-sm);
+      }
+      .howto .num{
+        width:38px; height:38px; margin:0 auto 8px; border-radius:50%; display:grid; place-items:center;
+        font-family:"Fredoka"; font-weight:700; color:#fff; font-size:1.05rem;
+      }
+      .howto .step:nth-child(1) .num{ background:var(--pink); }
+      .howto .step:nth-child(2) .num{ background:var(--sky); }
+      .howto .step:nth-child(3) .num{ background:var(--mint); }
+      .howto p{ margin:0; font-weight:700; font-size:.9rem; color:var(--ink-soft); }
+      .howto strong{ color:var(--ink); display:block; font-size:.98rem; margin-bottom:2px; }
+
+      /* ---------- section titles ---------- */
+      .sect-title{ display:flex; align-items:center; gap:10px; margin:30px 2px 14px; font-size:1.3rem; font-weight:600; }
+      .sect-title .dot{ width:12px; height:12px; border-radius:4px; background:var(--pink); transform:rotate(45deg); flex:none; }
+      .sect-title .dot.sky{ background:var(--sky); } .sect-title .dot.mint{ background:var(--mint); }
+
+      /* ---------- quiz list cards ---------- */
+      .quiz-card{
+        background:var(--card); border:2px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow);
+        padding:20px; display:flex; gap:16px; align-items:flex-start; position:relative; overflow:hidden;
+      }
+      .quiz-card + .quiz-card{ margin-top:14px; }
+      .quiz-card .serial{
+        flex:none; width:64px; height:64px; border-radius:18px; display:grid; place-items:center; text-align:center;
+        background:var(--lav-soft); color:var(--lav); font-family:"Fredoka"; font-weight:700; line-height:1.05;
+      }
+      .quiz-card .serial small{ display:block; font-size:.58rem; letter-spacing:.08em; font-family:"Nunito"; font-weight:900; }
+      .quiz-card .serial b{ font-size:1.35rem; }
+      .quiz-card h3{ margin:2px 0 4px; font-size:1.18rem; }
+      .quiz-card .meta{ color:var(--ink-soft); font-weight:700; font-size:.88rem; display:flex; flex-wrap:wrap; gap:4px 14px; }
+      .quiz-card .actions{ margin-top:14px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+      .new-badge{
+        position:absolute; top:14px; right:-34px; transform:rotate(38deg);
+        background:linear-gradient(90deg,var(--pink),var(--peach)); color:#fff; font-weight:900; font-size:.72rem;
+        letter-spacing:.14em; padding:5px 42px; box-shadow:0 4px 10px rgba(255,111,165,.45);
+        animation:newPulse 1.1s ease-in-out infinite;
+      }
+      @keyframes newPulse{ 0%,100%{ filter:brightness(1);} 50%{ filter:brightness(1.3);} }
+      .done-badge{
+        display:inline-flex; align-items:center; gap:7px; background:var(--green-soft); color:var(--green);
+        font-weight:900; font-size:.85rem; padding:7px 13px; border-radius:999px;
+      }
+      .done-badge svg{ flex:none; }
+      .done-info{ font-size:.86rem; font-weight:700; color:var(--ink-soft); margin-top:8px; }
+      .done-info b{ color:var(--ink); }
+
+      /* ---------- buttons ---------- */
+      .btn{
+        border:none; border-radius:999px; padding:12px 24px; font-weight:900; font-size:1rem; color:#fff;
+        background:linear-gradient(90deg,var(--pink),#ff8f6b); box-shadow:0 8px 18px rgba(255,111,165,.35);
+        transition:transform .15s ease, box-shadow .15s ease, filter .15s;
+        display:inline-flex; align-items:center; gap:8px; justify-content:center; text-decoration:none;
+      }
+      .btn:hover{ transform:translateY(-2px); filter:brightness(1.05); }
+      .btn:active{ transform:translateY(0) scale(.98); }
+      .btn.sky{ background:linear-gradient(90deg,var(--sky),#39c2d7); box-shadow:0 8px 18px rgba(58,167,232,.35); }
+      .btn.mint{ background:linear-gradient(90deg,var(--mint),#5ed97e); box-shadow:0 8px 18px rgba(34,191,160,.35); }
+      .btn.lav{ background:linear-gradient(90deg,var(--lav),#b07ff0); box-shadow:0 8px 18px rgba(139,127,240,.35); }
+      .btn.ghost{ background:var(--card); color:var(--ink); border:2px solid var(--line); box-shadow:var(--shadow-sm); }
+      .btn.big{ padding:15px 32px; font-size:1.08rem; width:100%; }
+      .btn:disabled{ opacity:.55; cursor:not-allowed; transform:none; }
+      .btn:focus-visible, .opt:focus-visible, input:focus-visible{ outline:3px solid var(--lav); outline-offset:2px; }
+
+      /* ---------- forms ---------- */
+      .panel{
+        background:var(--card); border:2px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:24px 20px;
+      }
+      .panel h2{ margin:0 0 6px; font-size:1.45rem; }
+      .panel .lead{ color:var(--ink-soft); font-weight:700; margin:0 0 18px; }
+      .field{ margin-bottom:16px; }
+      .field label{ display:block; font-weight:900; margin-bottom:7px; font-size:.95rem; }
+      .field input[type="text"], .field input[type="number"], .field input[type="password"]{
+        width:100%; padding:13px 16px; border-radius:14px; border:2px solid var(--line); background:var(--card-2);
+        color:var(--ink); font-size:1rem; font-weight:700; transition:border-color .2s;
+      }
+      .field input:focus{ border-color:var(--lav); outline:none; }
+      .selfie-row{ display:flex; align-items:center; gap:14px; }
+      .avatar-preview{
+        width:74px; height:74px; border-radius:50%; flex:none; overflow:hidden; display:grid; place-items:center;
+        background:linear-gradient(135deg,var(--pink-soft),var(--sky-soft)); border:3px dashed var(--lav);
+        font-family:"Fredoka"; font-weight:700; font-size:1.5rem; color:var(--lav);
+      }
+      .avatar-preview img{ width:100%; height:100%; object-fit:cover; }
+      .file-btn{ position:relative; overflow:hidden; }
+      .file-btn input[type="file"]{ position:absolute; inset:0; opacity:0; cursor:pointer; }
+      .hint{ font-size:.83rem; color:var(--ink-soft); font-weight:700; margin-top:6px; }
+      .error-msg{ display:none; background:var(--red-soft); color:var(--red); font-weight:800; padding:11px 14px; border-radius:12px; margin-bottom:14px; font-size:.92rem; }
+      .error-msg.show{ display:block; animation:shake .35s ease; }
+      @keyframes shake{ 0%,100%{ transform:translateX(0);} 25%{ transform:translateX(-5px);} 75%{ transform:translateX(5px);} }
+
+      /* ---------- instructions ---------- */
+      .instr-list{ list-style:none; margin:0 0 20px; padding:0; display:grid; gap:11px; }
+      .instr-list li{
+        display:flex; gap:12px; align-items:flex-start; background:var(--card-2); border:2px solid var(--line);
+        border-radius:16px; padding:13px 15px; font-weight:700;
+      }
+      .instr-list .ic{ flex:none; width:34px; height:34px; border-radius:11px; display:grid; place-items:center; color:#fff; }
+      .instr-list li:nth-child(4n+1) .ic{ background:var(--pink); }
+      .instr-list li:nth-child(4n+2) .ic{ background:var(--sky); }
+      .instr-list li:nth-child(4n+3) .ic{ background:var(--mint); }
+      .instr-list li:nth-child(4n) .ic{ background:var(--peach); }
+      .instr-list p{ margin:0; } .instr-list small{ color:var(--ink-soft); font-weight:700; }
+
+      /* ---------- quiz ---------- */
+      .quiz-top{ display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:14px; }
+      .q-count{ font-family:"Fredoka"; font-weight:600; font-size:1.05rem; }
+      .q-count span{ color:var(--pink); }
+      .timer-wrap{ display:flex; align-items:center; gap:14px; }
+      .total-timer{
+        background:var(--card); border:2px solid var(--line); border-radius:999px; padding:8px 16px;
+        font-weight:900; box-shadow:var(--shadow-sm); font-variant-numeric:tabular-nums;
+      }
+      .total-timer.low{ color:var(--red); border-color:var(--red); animation:newPulse .7s infinite; }
+      .ring-box{ position:relative; width:64px; height:64px; flex:none; }
+      .ring-box svg{ transform:rotate(-90deg); }
+      .ring-box .ring-bg{ stroke:var(--line); }
+      .ring-box .ring-fg{ stroke:var(--mint); transition:stroke .3s; stroke-linecap:round; }
+      .ring-box.low .ring-fg{ stroke:var(--red); }
+      .ring-num{
+        position:absolute; inset:0; display:grid; place-items:center; font-family:"Fredoka"; font-weight:700; font-size:1.25rem;
+      }
+      .progress-track{ height:12px; border-radius:999px; background:var(--line); overflow:hidden; margin-bottom:18px; }
+      .progress-fill{ height:100%; width:0%; border-radius:999px; background:linear-gradient(90deg,var(--pink),var(--peach),var(--mint)); transition:width .45s cubic-bezier(.2,.8,.3,1); }
+      .q-card{ background:var(--card); border:2px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:24px 20px; }
+      .q-tag{ display:inline-block; background:var(--lav-soft); color:var(--lav); font-weight:900; font-size:.78rem; padding:5px 12px; border-radius:999px; margin-bottom:12px; letter-spacing:.02em; }
+      html[data-theme="dark"] .q-tag{ color:#cfc6ff; }
+      .q-text{ font-size:1.22rem; font-weight:800; line-height:1.45; margin:0 0 20px; }
+      .q-text .formula{ white-space:nowrap; }
+      .opts{ display:grid; gap:11px; }
+      .opt{
+        display:flex; align-items:center; gap:13px; text-align:left; width:100%;
+        background:var(--card-2); border:2.5px solid var(--line); border-radius:16px; padding:14px 16px;
+        font-size:1rem; font-weight:800; color:var(--ink); transition:border-color .15s, background .15s, transform .12s;
+      }
+      .opt:hover{ transform:translateX(3px); border-color:var(--lav); }
+      .opt .letter{
+        flex:none; width:34px; height:34px; border-radius:50%; display:grid; place-items:center;
+        background:var(--line); font-family:"Fredoka"; font-weight:700; transition:background .15s,color .15s;
+      }
+      .opt.selected{ border-color:var(--pink); background:var(--pink-soft); }
+      .opt.selected .letter{ background:var(--pink); color:#fff; }
+      .quiz-foot{ display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:18px; flex-wrap:wrap; }
+      .quiz-foot .warn{ font-size:.85rem; font-weight:800; color:var(--ink-soft); }
+
+      /* ---------- submit screen ---------- */
+      .submit-art{ text-align:center; padding:10px 0 4px; }
+      .submit-art .big-flask{ animation:bob 3s ease-in-out infinite; }
+      .stat-mini{ display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin:18px 0 22px; }
+      .stat-mini .sm{ background:var(--card-2); border:2px solid var(--line); border-radius:16px; padding:12px 20px; text-align:center; min-width:110px; }
+      .stat-mini .sm b{ display:block; font-family:"Fredoka"; font-size:1.5rem; }
+      .stat-mini .sm span{ font-size:.8rem; font-weight:900; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.05em; }
+
+      /* ---------- report card ---------- */
+      /* The report card always renders in light mode, whatever theme the rest of the app is in */
+      #screen-report{
+        --ink:#3c3358; --ink-soft:#6f6395; --card:#ffffff; --card-2:#fdfaff; --line:#e7ddf7;
+        --pink-soft:#ffe3ef; --mint-soft:#dcf7f0; --sky-soft:#e0f2fd; --peach-soft:#ffedd8;
+        --lav-soft:#eae7ff; --red-soft:#ffe4e2; --green-soft:#dcf7ea;
+        --shadow:0 14px 34px rgba(96,72,168,.14); --shadow-sm:0 6px 16px rgba(96,72,168,.12);
+        color:var(--ink);
+      }
+      .report{
+        position:relative; background:var(--card); border-radius:28px; box-shadow:var(--shadow); overflow:hidden;
+        border:3px solid var(--line); padding:0 0 26px;
+      }
+      .report-banner{
+        position:relative; padding:24px 20px 50px; text-align:center; color:#fff; overflow:hidden;
+        background:linear-gradient(120deg,#ff6fa5,#ff9f43 55%,#22bfa0);
+      }
+      .report-banner::before,.report-banner::after{ content:""; position:absolute; border-radius:50%; background:rgba(255,255,255,.22); }
+      .report-banner::before{ width:130px; height:130px; top:-60px; left:-30px; }
+      .report-banner::after{ width:100px; height:100px; bottom:-50px; right:-10px; }
+      .report-banner h2{ margin:0; font-size:1.65rem; position:relative; letter-spacing:.01em; }
+      .report-banner p{ margin:3px 0 0; font-weight:800; opacity:.95; position:relative; }
+      .medal-zone{ display:flex; justify-content:center; margin:-38px 0 4px; position:relative; z-index:2; }
+      .medal-svg{ filter:drop-shadow(0 10px 16px rgba(0,0,0,.22)); animation:medalIn .8s cubic-bezier(.2,1.4,.4,1) both .15s; }
+      @keyframes medalIn{ from{ transform:scale(.3) rotate(-24deg); opacity:0;} to{ transform:scale(1) rotate(0); opacity:1;} }
+      .student-row{ display:flex; align-items:center; gap:16px; padding:8px 24px 0; flex-wrap:wrap; }
+      .student-photo{
+        width:86px; height:86px; border-radius:50%; overflow:hidden; flex:none; display:grid; place-items:center;
+        border:4px solid var(--pink-soft); background:linear-gradient(135deg,var(--lav-soft),var(--sky-soft));
+        font-family:"Fredoka"; font-size:2rem; font-weight:700; color:var(--lav);
+      }
+      .student-photo img{ width:100%; height:100%; object-fit:cover; }
+      .student-info h3{ margin:0; font-size:1.4rem; }
+      .student-info p{ margin:2px 0 0; color:var(--ink-soft); font-weight:800; font-size:.92rem; }
+      .grade-badge{
+        margin-left:auto; text-align:center; background:var(--lav-soft); border-radius:18px; padding:10px 18px;
+      }
+      .grade-badge small{ display:block; font-weight:900; font-size:.68rem; letter-spacing:.12em; color:var(--ink-soft); }
+      .grade-badge b{ font-family:"Fredoka"; font-size:2rem; line-height:1; color:var(--lav); }
+      .score-hero{ text-align:center; margin:18px 20px 4px; }
+      .score-hero .score-big{ font-family:"Fredoka"; font-weight:700; font-size:3rem; line-height:1; }
+      .score-hero .score-big span{ color:var(--pink); }
+      .score-hero p{ margin:4px 0 0; font-weight:900; color:var(--ink-soft); }
+      .stat-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:11px; padding:16px 20px 4px; }
+      .stat-tile{ border-radius:18px; padding:14px 6px 12px; text-align:center; border:2px solid transparent; }
+      .stat-tile b{ display:block; font-family:"Fredoka"; font-size:1.7rem; line-height:1.1; }
+      .stat-tile span{ font-size:.74rem; font-weight:900; text-transform:uppercase; letter-spacing:.05em; }
+      .stat-tile.answered{ background:var(--sky-soft); color:var(--sky); }
+      .stat-tile.unanswered{ background:var(--peach-soft); color:var(--peach); }
+      .stat-tile.correct{ background:var(--green-soft); color:var(--green); }
+      .stat-tile.incorrect{ background:var(--red-soft); color:var(--red); }
+      html[data-theme="dark"] .stat-tile{ color:var(--ink); }
+      html[data-theme="dark"] .stat-tile b{ color:inherit; }
+      .remarks{
+        margin:16px 20px 0; border-radius:16px; padding:15px 17px; font-weight:800; line-height:1.5;
+        background:var(--card-2); border:2px dashed var(--lav); text-align:center;
+      }
+      .remarks .r-title{ font-family:"Fredoka"; color:var(--lav); display:block; margin-bottom:3px; font-size:1.02rem; }
+      .report-actions{ display:flex; gap:11px; flex-wrap:wrap; padding:22px 20px 0; }
+      .report-actions .btn{ flex:1 1 200px; }
+      .shot-hint{ text-align:center; font-weight:800; color:var(--ink-soft); font-size:.88rem; padding:14px 24px 0; margin:0; }
+
+      /* ---------- review ---------- */
+      .review-item{ background:var(--card); border:2px solid var(--line); border-radius:20px; padding:19px; box-shadow:var(--shadow-sm); }
+      .review-item + .review-item{ margin-top:14px; }
+      .review-item .rq{ font-weight:800; font-size:1.05rem; margin:0 0 12px; line-height:1.45; }
+      .ans-row{ display:flex; gap:10px; flex-wrap:wrap; margin-bottom:10px; }
+      .ans-pill{ border-radius:12px; padding:9px 13px; font-weight:800; font-size:.9rem; flex:1 1 200px; }
+      .ans-pill.yours{ background:var(--red-soft); color:var(--red); }
+      .ans-pill.right{ background:var(--green-soft); color:var(--green); }
+      html[data-theme="dark"] .ans-pill.yours, html[data-theme="dark"] .ans-pill.right{ color:var(--ink); }
+      .ans-pill small{ display:block; font-size:.68rem; letter-spacing:.09em; text-transform:uppercase; font-weight:900; opacity:.75; }
+      .expl{ background:var(--card-2); border:2px solid var(--line); border-radius:12px; padding:11px 14px; font-weight:700; color:var(--ink-soft); font-size:.93rem; line-height:1.55; margin:0; }
+      .expl b{ color:var(--lav); }
+      .all-correct{ text-align:center; padding:34px 20px; }
+
+      /* ---------- confetti ---------- */
+      .confetti-bit{ position:fixed; top:-16px; z-index:60; pointer-events:none; border-radius:3px; animation:fall linear forwards; }
+      @keyframes fall{ to{ transform:translateY(108vh) rotate(720deg); } }
+
+      /* ---------- topper button & congratulations card ---------- */
+      .btn.topper-btn{ background:linear-gradient(90deg,#ff9f43,#ff6fa5); box-shadow:0 8px 18px rgba(255,159,67,.35); }
+      .topper-modal{ position:fixed; inset:0; z-index:950; display:none; align-items:center; justify-content:center; padding:18px 14px; }
+      .topper-modal.open{ display:flex; }
+      .topper-backdrop{ position:absolute; inset:0; background:rgba(28,20,58,.62); backdrop-filter:blur(3px); animation:topperFade .3s ease both; }
+      @keyframes topperFade{ from{ opacity:0; } to{ opacity:1; } }
+      .topper-card{
+        position:relative; width:100%; max-width:520px; max-height:calc(100vh - 36px); overflow-y:auto; overflow-x:hidden;
+        background:#fff; color:#3c3358; border-radius:28px; border:3px solid #ffe3ef;
+        box-shadow:0 24px 60px rgba(0,0,0,.35); text-align:center; padding:0 22px 24px;
+        animation:topperPop .55s cubic-bezier(.2,1.35,.35,1) both;
+      }
+      .topper-card.has-multi{ max-width:1020px; }
+      @keyframes topperPop{ from{ opacity:0; transform:translateY(26px) scale(.92); } to{ opacity:1; transform:none; } }
+      .topper-banner{
+        margin:0 -22px; padding:22px 18px 44px; color:#fff; position:relative; overflow:hidden;
+        background:linear-gradient(120deg,#ff6fa5,#ff9f43 52%,#22bfa0);
+      }
+      .topper-banner h2{ margin:0; font-size:1.65rem; letter-spacing:.01em; position:relative; z-index:1; }
+      .topper-banner p{ margin:4px 0 0; font-weight:800; opacity:.96; position:relative; z-index:1; font-size:.92rem; }
+      .topper-banner::before,.topper-banner::after{ content:""; position:absolute; border-radius:50%; background:rgba(255,255,255,.22); }
+      .topper-banner::before{ width:120px; height:120px; top:-55px; left:-25px; }
+      .topper-banner::after{ width:95px; height:95px; bottom:-48px; right:-8px; }
+      .ribbon{ position:absolute; top:16px; width:118px; padding:6px 0; color:#fff; font-weight:900; font-size:.68rem; letter-spacing:.14em; text-align:center; z-index:3; box-shadow:0 4px 10px rgba(0,0,0,.22); }
+      .ribbon.left{ left:-34px; transform:rotate(-38deg); background:#3aa7e8; }
+      .ribbon.right{ right:-34px; transform:rotate(38deg); background:#8b7ff0; }
+      .topper-close{
+        position:absolute; top:10px; right:10px; z-index:5; width:38px; height:38px; min-height:0; border-radius:50%;
+        border:2px solid rgba(255,255,255,.7); background:rgba(255,255,255,.22); color:#fff; font-size:1.15rem; font-weight:900; line-height:1;
+        display:grid; place-items:center;
+      }
+      .topper-trophy{ display:flex; justify-content:center; margin:-36px 0 2px; position:relative; z-index:2; }
+      .topper-trophy svg{ filter:drop-shadow(0 10px 16px rgba(0,0,0,.22)); animation:trophyBounce 1.6s ease-in-out infinite; transform-origin:50% 85%; }
+      @keyframes trophyBounce{ 0%,100%{ transform:translateY(0) rotate(-2deg); } 50%{ transform:translateY(-7px) rotate(2deg); } }
+      .topper-photo{
+        width:84px; height:84px; margin:8px auto 6px; border-radius:50%; overflow:hidden; display:grid; place-items:center;
+        border:4px solid #ffe3ef; background:linear-gradient(135deg,#eae7ff,#e0f2fd);
+        font-family:"Fredoka"; font-size:2rem; font-weight:700; color:#8b7ff0;
+      }
+      .topper-photo img{ width:100%; height:100%; object-fit:cover; }
+      .topper-photo.report-img{ width:100%; max-width:340px; height:auto; border-radius:16px; border:3px solid #e7ddf7; display:block; }
+      .topper-photo.report-img img{ height:auto; }
+      .topper-name{ margin:4px 0 2px; font-size:1.55rem; line-height:1.15; }
+      .topper-roll{ margin:0; font-weight:800; color:#6f6395; }
+      .topper-score-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:16px 0 4px; }
+      .topper-score-grid .ts{ border-radius:16px; padding:12px 6px 10px; }
+      .topper-score-grid .ts b{ display:block; font-family:"Fredoka"; font-size:1.45rem; line-height:1.1; }
+      .topper-score-grid .ts span{ font-size:.7rem; font-weight:900; text-transform:uppercase; letter-spacing:.06em; }
+      .topper-score-grid .ts.s1{ background:#ffe3ef; color:#d14d84; }
+      .topper-score-grid .ts.s2{ background:#eae7ff; color:#6a5bd8; }
+      .topper-score-grid .ts.s3{ background:#dcf7f0; color:#15967e; }
+      .topper-remarks{ margin:14px 0 0; background:#fdfaff; border:2px dashed #8b7ff0; border-radius:16px; padding:13px 15px; font-weight:800; line-height:1.5; color:#3c3358; }
+      .topper-empty{ padding:10px 6px 4px; }
+      .topper-empty h3{ margin:6px 0 6px; font-size:1.3rem; }
+      .topper-empty p{ margin:0; font-weight:700; color:#6f6395; line-height:1.55; }
+      .topper-count{ display:inline-flex; align-items:center; gap:6px; background:#fff; color:#d14d84; border:2px solid #ffe3ef; font-weight:900; font-size:.82rem; padding:6px 12px; border-radius:999px; margin:10px auto 2px; box-shadow:0 4px 12px rgba(0,0,0,.08); }
+      .topper-list{ display:grid; gap:16px; margin-top:12px; text-align:center; }
+      .topper-list.multi{ grid-template-columns:repeat(var(--cols,3), minmax(0,1fr)); gap:14px; align-items:start; }
+      .topper-entry{ background:#fdfaff; border:2px solid #e7ddf7; border-radius:22px; padding:14px; position:relative; overflow:hidden; min-width:0; }
+      .topper-list.multi .topper-entry{ padding:10px; }
+      .topper-list.multi .topper-photo.report-img{ max-width:100%; width:100%; }
+      .topper-entry .topper-photo.report-img{ margin:0 auto; }
+      .topper-entry .topper-photo.report-img img{ width:100%; height:auto; display:block; }
+      .topper-entry::before{ content:""; position:absolute; inset:0 0 auto 0; height:5px; background:linear-gradient(90deg,#ff6fa5,#ff9f43,#22bfa0,#3aa7e8,#8b7ff0); }
+      .topper-entry .topper-photo{ margin-top:4px; }
+      .topper-rank{ position:absolute; top:12px; left:12px; background:linear-gradient(135deg,#ffd93b,#ff9f43); color:#5a3400; font-family:"Fredoka"; font-weight:700; font-size:.78rem; line-height:1; padding:7px 10px; border-radius:999px; box-shadow:0 4px 10px rgba(255,159,67,.35); border:2px solid #fff; z-index:1; }
+      .topper-entry .topper-remarks{ margin-top:12px; }
+      .topper-entry .topper-date{ margin:12px 0 0; font-weight:800; color:#6f6395; font-size:.86rem; }
+      .topper-confetti-bit{ position:absolute; top:-12px; z-index:4; pointer-events:none; border-radius:3px; animation:topperFall linear forwards; }
+      @keyframes topperFall{ to{ transform:translateY(560px) rotate(680deg); opacity:.15; } }
+      .streamer{ position:absolute; top:0; width:7px; height:74px; border-radius:999px; z-index:2; opacity:.9; animation:streamerSway 2.2s ease-in-out infinite; transform-origin:top center; }
+      @keyframes streamerSway{ 0%,100%{ transform:rotate(-7deg); } 50%{ transform:rotate(7deg); } }
+      @media (max-width:640px){
+        .topper-score-grid{ grid-template-columns:repeat(3,1fr); gap:8px; }
+        .topper-banner h2{ font-size:1.4rem; }
+        .topper-modal{ padding:12px 8px; }
+        .topper-card.has-multi{ max-width:100%; padding:0 10px 16px; border-radius:22px; }
+        .topper-card.has-multi .topper-banner{ margin:0 -10px; padding:16px 10px 36px; }
+        .topper-card.has-multi .topper-banner h2{ font-size:1.25rem; }
+        .topper-card.has-multi .topper-banner p{ font-size:.78rem; line-height:1.35; }
+        .topper-card.has-multi .topper-trophy{ margin-top:-30px; }
+        .topper-card.has-multi .topper-trophy svg{ width:68px; height:68px; }
+        .topper-card.has-multi .ribbon{ width:96px; font-size:.58rem; top:12px; }
+        .topper-card.has-multi .ribbon.left{ left:-30px; }
+        .topper-card.has-multi .ribbon.right{ right:-30px; }
+        .topper-card.has-multi .streamer{ height:52px; width:5px; }
+        .topper-list.multi{ grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px; margin-top:10px; }
+        .topper-list.multi .topper-entry{ padding:8px; border-radius:16px; border-width:1.5px; }
+        .topper-list.multi .topper-photo.report-img{ border-width:2px; border-radius:10px; }
+        .topper-card.has-multi .topper-count{ font-size:.74rem; padding:5px 10px; margin-top:6px; }
+      }
+      @media (max-width:380px){
+        .topper-list.multi{ gap:8px; }
+        .topper-list.multi .topper-entry{ padding:6px; }
+      }
+
+      footer.note{ text-align:center; color:var(--ink-soft); font-weight:700; font-size:.85rem; margin-top:36px; }
+
+      /* ---------- admin login ---------- */
+      .admin-row{ display:flex; justify-content:flex-end; margin:0 0 12px; }
+      .admin-row .btn{ padding:8px 16px; font-size:.85rem; }
+      .info-msg{ display:none; background:var(--lav-soft); color:var(--lav); font-weight:800; padding:11px 14px; border-radius:12px; margin-bottom:14px; font-size:.92rem; }
+      html[data-theme="dark"] .info-msg{ color:var(--ink); }
+      .info-msg.show{ display:block; }
+
+      /* ---------- help / report-a-problem button (every page) ---------- */
+      .help-btn{
+        position:fixed; left:50%; transform:translateX(-50%); bottom:calc(10px + env(safe-area-inset-bottom)); z-index:80;
+        display:inline-flex; align-items:center; gap:6px; max-width:calc(100vw - 32px);
+        background:var(--card); color:var(--ink-soft); text-decoration:none;
+        border:1.5px solid var(--line);
+        font-weight:700; font-size:.74rem; line-height:1.2; text-align:center; white-space:nowrap;
+        padding:7px 12px; border-radius:999px; box-shadow:0 4px 12px rgba(0,0,0,.12);
+        transition:transform .15s ease, filter .15s;
+      }
+      .help-btn:hover{ transform:translateX(-50%) translateY(-1px); filter:brightness(1.03); }
+      .help-btn:active{ transform:translateX(-50%) scale(.98); }
+      .help-btn svg{ flex:none; color:#1faa74; }
+      .help-btn:focus-visible{ outline:3px solid var(--lav); outline-offset:3px; }
+
+      @media (max-width:640px){
+        .help-btn{ font-size:.68rem; padding:6px 10px; gap:5px; }
+        .howto{ grid-template-columns:1fr; }
+        .howto .step{ display:flex; align-items:center; gap:14px; text-align:left; }
+        .howto .num{ margin:0; }
+        .stat-grid{ grid-template-columns:repeat(2,1fr); }
+        .quiz-card{ flex-direction:column; }
+        .grade-badge{ margin-left:0; }
+        .fc-face .fc-q{ font-size:1.18rem; }
+        .q-text{ font-size:1.1rem; }
+      }
+      @media (prefers-reduced-motion: reduce){
+        *, *::before, *::after{ animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="appLoader" role="status" aria-label="Loading">
+      <div class="loader-tube-wrap" aria-hidden="true">
+        <svg class="loader-fizz" width="150" height="210" viewBox="0 0 150 210">
+          <rect x="62" y="6" width="26" height="14" rx="4" fill="#8b7ff0"/>
+          <path d="M66 20h18v78l22 62a16 16 0 0 1-15 21H59a16 16 0 0 1-15-21l22-62z" fill="#dff3ff" fill-opacity=".38" stroke="#3aa7e8" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M54 138h42l12 30a10 10 0 0 1-9 14H51a10 10 0 0 1-9-14z" fill="#22bfa0" opacity=".88"/>
+          <circle cx="68" cy="162" r="4" fill="#fff" opacity=".9"/><circle cx="82" cy="156" r="3" fill="#fff" opacity=".9"/><circle cx="75" cy="148" r="2.4" fill="#fff" opacity=".9"/>
+        </svg>
+        <span class="loader-bubble" style="width:11px;height:11px;left:66px;bottom:28px;animation-duration:.85s;animation-delay:0s;"></span>
+        <span class="loader-bubble" style="width:8px;height:8px;left:78px;bottom:24px;animation-duration:.7s;animation-delay:.18s;"></span>
+        <span class="loader-bubble" style="width:13px;height:13px;left:60px;bottom:32px;animation-duration:.95s;animation-delay:.32s;"></span>
+        <span class="loader-bubble" style="width:7px;height:7px;left:84px;bottom:30px;animation-duration:.62s;animation-delay:.48s;"></span>
+        <span class="loader-bubble" style="width:9px;height:9px;left:72px;bottom:22px;animation-duration:.78s;animation-delay:.6s;"></span>
+        <span class="loader-escape" style="width:10px;height:10px;left:70px;top:2px;animation-duration:1s;animation-delay:.1s;"></span>
+        <span class="loader-escape" style="width:7px;height:7px;left:80px;top:6px;animation-duration:.85s;animation-delay:.45s;"></span>
+        <span class="loader-escape" style="width:12px;height:12px;left:62px;top:0;animation-duration:1.15s;animation-delay:.7s;"></span>
+      </div>
+      <div class="loader-text">Loading<span class="dots"></span></div>
+    </div>
+    <div class="bubbles" id="bubbles" aria-hidden="true"></div>
+    <div class="starfield" id="starfield" aria-hidden="true"></div>
+    <div class="theme-sweep" id="themeSweep" aria-hidden="true">
+      <div class="sweep-bg"></div>
+      <div class="sweep-sun"></div>
+      <div class="sweep-moon"></div>
+      <i class="sweep-star big" style="left:7%;top:10%;animation-delay:.02s"></i>
+      <i class="sweep-star" style="left:16%;top:28%;animation-delay:.18s"></i>
+      <i class="sweep-star" style="left:24%;top:8%;animation-delay:.32s"></i>
+      <i class="sweep-star big" style="left:33%;top:20%;animation-delay:.08s"></i>
+      <i class="sweep-star" style="left:42%;top:12%;animation-delay:.42s"></i>
+      <i class="sweep-star" style="left:51%;top:30%;animation-delay:.22s"></i>
+      <i class="sweep-star big" style="left:59%;top:9%;animation-delay:.5s"></i>
+      <i class="sweep-star" style="left:67%;top:24%;animation-delay:.12s"></i>
+      <i class="sweep-star" style="left:75%;top:14%;animation-delay:.36s"></i>
+      <i class="sweep-star big" style="left:83%;top:29%;animation-delay:.26s"></i>
+      <i class="sweep-star" style="left:91%;top:11%;animation-delay:.06s"></i>
+      <i class="sweep-star" style="left:12%;top:52%;animation-delay:.44s"></i>
+      <i class="sweep-star" style="left:47%;top:55%;animation-delay:.16s"></i>
+      <i class="sweep-star" style="left:71%;top:50%;animation-delay:.38s"></i>
+      <i class="sweep-star" style="left:88%;top:54%;animation-delay:.2s"></i>
+      <i class="sweep-star" style="left:29%;top:44%;animation-delay:.54s"></i>
+      <i class="sweep-star" style="left:63%;top:42%;animation-delay:.3s"></i>
+      <span class="sweep-cloud light cl3"></span>
+      <span class="sweep-cloud light cl1 dly1"></span>
+      <span class="sweep-cloud light cl2 dly2"></span>
+      <span class="sweep-cloud dark cd3"></span>
+      <span class="sweep-cloud dark cd1 dly1"></span>
+      <span class="sweep-cloud dark cd2 dly2"></span>
+    </div>
+
+    <div class="wrap">
+      <div class="topbar">
+        <div class="brand">
+          <svg class="flaskmark" viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M20 4h8v4h-8z" fill="#8b7ff0"/>
+            <path d="M21 8h6v10l8.2 14.6A5 5 0 0 1 30.8 40H17.2a5 5 0 0 1-4.4-7.4L21 18z" fill="#bfe8ff" stroke="#3aa7e8" stroke-width="2"/>
+            <path d="M17.5 30h13l3.4 6.1a3 3 0 0 1-2.6 4.4H16.7a3 3 0 0 1-2.6-4.4z" fill="#22bfa0" opacity=".75"/>
+            <circle cx="22" cy="35" r="1.8" fill="#fff"/><circle cx="27" cy="33" r="1.3" fill="#fff"/>
+          </svg>
+          <span>Chemistry Quiz Lab - STD-X</span>
+        </div>
+        <button class="admin-btn" type="button" id="adminBtn">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.6" fill="currentColor" stroke="none"/></svg>
+          Admin
+        </button>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch between day and night mode" title="Day / Night">
+          <span class="sun"></span>
+          <span class="cloud c1"></span>
+          <span class="cloud c2"></span>
+          <span class="moon"></span>
+          <span class="tstar s1"></span><span class="tstar s2"></span><span class="tstar s3"></span><span class="tstar s4"></span>
+        </button>
+      </div>
+
+      <!-- ============ HOME ============ -->
+      <section class="screen active" id="screen-home">
+        <div class="hero">
+          <div class="labscene" aria-hidden="true">
+            <svg width="86" height="104" viewBox="0 0 86 104">
+              <rect x="36" y="2" width="14" height="10" rx="2" fill="#8b7ff0"/>
+              <path d="M38 12h10v26l16 30a10 10 0 0 1-8.8 14.8H30.8A10 10 0 0 1 22 68l16-30z" fill="#dff3ff" stroke="#3aa7e8" stroke-width="3"/>
+              <path d="M31 62h24l7.5 13.5A6 6 0 0 1 57.2 84H28.8a6 6 0 0 1-5.3-8.5z" fill="#ff6fa5" opacity=".8"/>
+              <circle class="bubble-in-flask" cx="38" cy="72" r="3" fill="#fff"/>
+              <circle class="bubble-in-flask" cx="48" cy="74" r="2.2" fill="#fff" style="animation-delay:.5s"/>
+              <circle class="bubble-in-flask" cx="43" cy="70" r="1.7" fill="#fff" style="animation-delay:1s"/>
+            </svg>
+            <svg width="86" height="104" viewBox="0 0 86 104" role="img" aria-label="Animated atom model with orbiting electrons">
+              <g>
+                <animateTransform attributeName="transform" type="rotate" from="0 43 52" to="360 43 52" dur="7s" repeatCount="indefinite"/>
+                <g>
+                  <ellipse cx="43" cy="52" rx="36" ry="14" fill="none" stroke="#3aa7e8" stroke-width="2.5" opacity=".9"/>
+                  <circle cx="79" cy="52" r="5" fill="#3aa7e8" stroke="#fff" stroke-width="1.5"/>
+                </g>
+              </g>
+              <g>
+                <animateTransform attributeName="transform" type="rotate" from="360 43 52" to="0 43 52" dur="9s" repeatCount="indefinite"/>
+                <g transform="rotate(60 43 52)">
+                  <ellipse cx="43" cy="52" rx="36" ry="14" fill="none" stroke="#ff6fa5" stroke-width="2.5" opacity=".9"/>
+                  <circle cx="79" cy="52" r="5" fill="#ff6fa5" stroke="#fff" stroke-width="1.5"/>
+                </g>
+              </g>
+              <g>
+                <animateTransform attributeName="transform" type="rotate" from="0 43 52" to="360 43 52" dur="11s" repeatCount="indefinite"/>
+                <g transform="rotate(120 43 52)">
+                  <ellipse cx="43" cy="52" rx="36" ry="14" fill="none" stroke="#22bfa0" stroke-width="2.5" opacity=".9"/>
+                  <circle cx="79" cy="52" r="5" fill="#22bfa0" stroke="#fff" stroke-width="1.5"/>
+                </g>
+              </g>
+              <circle cx="43" cy="52" r="11" fill="#ff9f43" stroke="#fff" stroke-width="2">
+                <animate attributeName="r" values="10;12;10" dur="2s" repeatCount="indefinite"/>
+              </circle>
+              <circle cx="39" cy="49" r="3" fill="#ffd93b"/>
+              <circle cx="47" cy="50" r="2.6" fill="#fff"/>
+              <circle cx="43" cy="56" r="2.4" fill="#ffe3ef"/>
+            </svg>
+            <svg width="86" height="104" viewBox="0 0 86 104">
+              <path d="M28 96h30" stroke="#6f6395" stroke-width="4" stroke-linecap="round"/>
+              <path d="M43 96V62" stroke="#6f6395" stroke-width="4" stroke-linecap="round"/>
+              <path class="flame-flicker" d="M43 30c6 8 9 13 9 19a9 9 0 1 1-18 0c0-6 3-11 9-19z" fill="#ff9f43"/>
+              <path class="flame-flicker" d="M43 40c3 4 4.5 6.5 4.5 9.5a4.5 4.5 0 1 1-9 0C38.5 46.5 40 44 43 40z" fill="#ffd93b"/>
+              <rect x="24" y="56" width="38" height="8" rx="4" fill="#bfe8ff" stroke="#3aa7e8" stroke-width="2.5"/>
+              <rect x="30" y="18" width="26" height="40" rx="5" fill="#e6f6ff" stroke="#3aa7e8" stroke-width="2.5" transform="rotate(90 43 38)" opacity="0"/>
+              <path d="M18 58h50l-4 12H22z" fill="#d9ecff" stroke="#3aa7e8" stroke-width="2.5"/>
+            </svg>
+          </div>
+          <h1>Welcome to the <span class="hl-pink">Chemistry</span> <span class="hl-sky">Quiz</span> <span class="hl-mint">Lab!</span></h1>
+          <p class="sub">Test what you learnt from the NCERT activities, earn your medal, and grab a detailed report card!</p>
+          <div class="chips">
+            <span class="chip p">30 Questions</span>
+            <span class="chip s">30 Seconds Each</span>
+            <span class="chip m">15 Minutes Total</span>
+            <span class="chip o">One Attempt Only</span>
+          </div>
+        </div>
+
+        <div class="howto" aria-label="How to participate">
+          <div class="step"><span class="num">1</span><p><strong>Pick your quiz</strong>Tap Start on the quiz below and fill in your name &amp; roll number.</p></div>
+          <div class="step"><span class="num">2</span><p><strong>Answer in time</strong>30 seconds per question — the next one appears on its own.</p></div>
+          <div class="step"><span class="num">3</span><p><strong>Get your report card</strong>Screenshot it and share it in the class WhatsApp group.</p></div>
+        </div>
+
+        <h2 class="sect-title"><span class="dot"></span>Available Quizzes</h2>
+        <div id="quizList"></div>
+
+        <footer class="note">Made for Class 10 CBSE</footer>
+      </section>
+
+      <!-- ============ ADMIN LOGIN ============ -->
+      <section class="screen" id="screen-admin">
+        <div class="panel">
+          <h2>Admin Login</h2>
+          <p class="lead">For the teacher only. Sign in with your admin login ID and password.</p>
+          <div class="info-msg" id="adminNote"></div>
+          <form id="adminForm" novalidate>
+            <div class="field">
+              <label for="adminId">Login ID</label>
+              <input type="text" id="adminId" placeholder="Enter your login ID" autocomplete="username" maxlength="60" />
+            </div>
+            <div class="field">
+              <label for="adminPass">Password</label>
+              <input type="password" id="adminPass" placeholder="Enter your password" autocomplete="current-password" maxlength="60" />
+            </div>
+            <button class="btn big lav" type="submit">Login</button>
+            <p style="text-align:center; margin:14px 0 0;"><button class="btn ghost" type="button" id="adminBack">Back to Home</button></p>
+          </form>
+        </div>
+      </section>
+
+      <!-- ============ DETAILS ============ -->
+      <section class="screen" id="screen-details">
+        <div class="panel">
+          <h2>Before we begin… who is taking the quiz?</h2>
+          <p class="lead">Your name and roll number will appear on your report card, exactly as you type them — so check the spelling!</p>
+          <div class="error-msg" id="detailsError"></div>
+          <form id="detailsForm" novalidate>
+            <div class="field">
+              <label for="studentName">Your full name</label>
+              <input type="text" id="studentName" placeholder="e.g. Aarav Sharma" autocomplete="name" maxlength="60" />
+            </div>
+            <div class="field">
+              <label for="studentRoll">Roll number</label>
+              <input type="text" id="studentRoll" placeholder="e.g. 12" inputmode="numeric" maxlength="10" />
+            </div>
+            <div class="field">
+              <label>Your photo (optional)</label>
+              <div class="selfie-row">
+                <div class="avatar-preview" id="avatarPreview"><span id="avatarInitial">?</span></div>
+                <div>
+                  <span class="btn sky file-btn">Add a Selfie
+                    <input type="file" id="selfieInput" accept="image/*" />
+                  </span>
+                  <p class="hint">Only if you want your picture on the report card. You can skip this.</p>
+                </div>
+              </div>
+            </div>
+            <button class="btn big" type="submit">Continue to Instructions</button>
+            <p style="text-align:center; margin:14px 0 0;"><button class="btn ghost" type="button" id="detailsBack">Back to Home</button></p>
+          </form>
+        </div>
+      </section>
+
+      <!-- ============ INSTRUCTIONS ============ -->
+      <section class="screen" id="screen-instructions">
+        <div class="panel">
+          <h2>Quick Instructions — read carefully!</h2>
+          <p class="lead" id="instrLead">This quiz is based on the activities of NCERT Chapter 1. It takes just 15 minutes.</p>
+          <ul class="instr-list">
+            <li><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9 12.5l2 2 4-4.5"/></svg></span><p id="instrFirst"><b>30 questions</b>, all from the Chapter 1 activities and reactions.<br /><small>Every question has 4 options — pick the one correct answer.</small></p></li>
+            <li><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></span><p><b>30 seconds per question.</b><br /><small>When the timer ends, the next question comes up automatically. Total time: 15 minutes.</small></p></li>
+            <li><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M19 12H5m6-7l-7 7 7 7"/></svg></span><p><b>No going back.</b><br /><small>Once you move to the next question, you cannot change the previous answer.</small></p></li>
+            <li><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M12 3l2.5 5.5L20 9.5l-4 4 1 5.7L12 16.7 7 19.2 8 13.5 4 9.5l5.5-1z"/></svg></span><p><b>Only ONE attempt.</b><br /><small>After you submit, this quiz is locked for you. Your report card will show your score, grade and a medal.</small></p></li>
+            <li><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><p><b>Screenshot your report card</b> at the end and share it in the class WhatsApp group.<br /><small>Do not refresh or close this page while the quiz is running.</small></p></li>
+          </ul>
+          <button class="btn big mint" type="button" id="startQuizBtn">I'm Ready — Start the Quiz!</button>
+          <p style="text-align:center; margin:14px 0 0;"><button class="btn ghost" type="button" id="instrBack">Back</button></p>
+        </div>
+      </section>
+
+      <!-- ============ QUIZ ============ -->
+      <section class="screen" id="screen-quiz">
+        <div class="quiz-top">
+          <div class="q-count">Question <span id="qNow">1</span> of 30</div>
+          <div class="timer-wrap">
+            <div class="total-timer" id="totalTimer">Total time left: 15:00</div>
+            <div class="ring-box" id="ringBox" aria-label="Seconds left for this question">
+              <svg width="64" height="64" viewBox="0 0 64 64">
+                <circle class="ring-bg" cx="32" cy="32" r="27" fill="none" stroke-width="7"/>
+                <circle class="ring-fg" id="ringFg" cx="32" cy="32" r="27" fill="none" stroke-width="7" stroke-dasharray="169.6" stroke-dashoffset="0"/>
+              </svg>
+              <div class="ring-num" id="ringNum">30</div>
+            </div>
+          </div>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="q-card">
+          <span class="q-tag" id="qTag">Activity 1.1</span>
+          <p class="q-text" id="qText"></p>
+          <div class="opts" id="qOpts"></div>
+          <div class="quiz-foot">
+            <span class="warn">Pick an answer, then tap Next. No answer = marked “Not Answered”.</span>
+            <button class="btn sky" type="button" id="nextBtn">Next Question</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SUBMIT ============ -->
+      <section class="screen" id="screen-submit">
+        <div class="panel">
+          <div class="submit-art">
+            <svg class="big-flask" width="92" height="110" viewBox="0 0 86 104" aria-hidden="true">
+              <rect x="36" y="2" width="14" height="10" rx="2" fill="#8b7ff0"/>
+              <path d="M38 12h10v26l16 30a10 10 0 0 1-8.8 14.8H30.8A10 10 0 0 1 22 68l16-30z" fill="#dff3ff" stroke="#3aa7e8" stroke-width="3"/>
+              <path d="M31 62h24l7.5 13.5A6 6 0 0 1 57.2 84H28.8a6 6 0 0 1-5.3-8.5z" fill="#22bfa0" opacity=".85"/>
+              <circle class="bubble-in-flask" cx="38" cy="72" r="3" fill="#fff"/>
+              <circle class="bubble-in-flask" cx="48" cy="74" r="2.2" fill="#fff" style="animation-delay:.5s"/>
+              <circle class="bubble-in-flask" cx="43" cy="70" r="1.7" fill="#fff" style="animation-delay:1s"/>
+            </svg>
+            <h2 style="font-size:1.6rem; margin:8px 0 4px;">Time to mix the results!</h2>
+            <p class="lead" style="margin-bottom:0;">You have finished all 30 questions. Submit now to see your chemistry report card.</p>
+          </div>
+          <div class="stat-mini">
+            <div class="sm"><b id="miniAnswered" style="color:var(--sky);">0</b><span>Answered</span></div>
+            <div class="sm"><b id="miniSkipped" style="color:var(--peach);">0</b><span>Not Answered</span></div>
+          </div>
+          <button class="btn big" type="button" id="submitBtn">Submit &amp; View Report Card</button>
+        </div>
+      </section>
+
+      <!-- ============ REPORT CARD ============ -->
+      <section class="screen" id="screen-report">
+        <div class="report" id="reportCard">
+          <div class="report-banner">
+            <h2>Chemistry Report Card</h2>
+            <p id="reportQuizLine">Quiz No. 01 · Chemical Reactions and Equations</p>
+          </div>
+          <div class="medal-zone" id="medalZone"></div>
+          <div class="student-row">
+            <div class="student-photo" id="reportPhoto"><span id="reportInitial">A</span></div>
+            <div class="student-info">
+              <h3 id="reportName">Student</h3>
+              <p id="reportMeta">Roll No. — · Completed —</p>
+            </div>
+            <div class="grade-badge"><small>GRADE</small><b id="reportGrade">A+</b></div>
+          </div>
+          <div class="score-hero">
+            <div class="score-big"><span id="reportScore">0</span> / 30</div>
+            <p id="reportPercent">0% · Medal</p>
+          </div>
+          <div class="stat-grid">
+            <div class="stat-tile answered"><b id="statAnswered">0</b><span>Answered</span></div>
+            <div class="stat-tile unanswered"><b id="statUnanswered">0</b><span>Not Answered</span></div>
+            <div class="stat-tile correct"><b id="statCorrect">0</b><span>Correct</span></div>
+            <div class="stat-tile incorrect"><b id="statIncorrect">0</b><span>Incorrect</span></div>
+          </div>
+          <div class="remarks"><span class="r-title">Remarks</span><span id="reportRemarks"></span></div>
+          <p class="shot-hint">Take a screenshot of this report card and share it in your class WhatsApp group.</p>
+          <div class="report-actions">
+            <button class="btn sky" type="button" id="reviewBtn">Check My Wrong Answers</button>
+            <button class="btn ghost" type="button" id="reportHomeBtn">Back to Home</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ REVIEW ============ -->
+      <section class="screen" id="screen-review">
+        <div class="panel" style="margin-bottom:16px;">
+          <h2>Learn from your mistakes</h2>
+          <p class="lead">Only the questions you got wrong (or skipped) are shown here — with the correct answer and a short explanation. Questions you answered correctly are not repeated.</p>
+          <button class="btn ghost" type="button" id="reviewHomeTop">Back to Home</button>
+        </div>
+        <div id="reviewList"></div>
+        <p style="text-align:center; margin-top:22px;">
+          <button class="btn lav" type="button" id="reviewHomeBtn">Return to Homepage</button>
+          <button class="btn ghost" type="button" id="reviewReportBtn" style="margin-left:8px;">View Report Card</button>
+        </p>
+      </section>
+
+    </div>
+
+    <!-- ============ TOPPER CONGRATULATIONS CARD ============ -->
+    <div class="topper-modal" id="topperModal" role="dialog" aria-modal="true" aria-labelledby="topperTitle" aria-hidden="true">
+      <div class="topper-backdrop" id="topperBackdrop"></div>
+      <div class="topper-card" id="topperCard">
+        <span class="ribbon left">TOPPER</span>
+        <span class="ribbon right">TOPPER</span>
+        <button class="topper-close" type="button" id="topperClose" aria-label="Close topper card">&times;</button>
+        <span class="streamer" style="left:18px; background:#ff6fa5;"></span>
+        <span class="streamer" style="left:34px; background:#3aa7e8; height:58px; animation-delay:.3s;"></span>
+        <span class="streamer" style="right:18px; background:#22bfa0; animation-delay:.15s;"></span>
+        <span class="streamer" style="right:34px; background:#ff9f43; height:58px; animation-delay:.45s;"></span>
+        <div class="topper-banner">
+          <h2 id="topperTitle">Congratulations!</h2>
+          <p id="topperQuizLine">Quiz Topper</p>
+        </div>
+        <div class="topper-trophy" aria-hidden="true">
+          <svg width="96" height="96" viewBox="0 0 96 96"><path d="M28 8h40v10c0 12-8 20-20 20S28 30 28 18z" fill="#ffd93b" stroke="#e8a91c" stroke-width="3"/><path d="M28 14H14c0 12 6 18 16 19M68 14h14c0 12-6 18-16 19" fill="none" stroke="#e8a91c" stroke-width="5" stroke-linecap="round"/><path d="M48 38v10" stroke="#e8a91c" stroke-width="6" stroke-linecap="round"/><path d="M34 62h28l-3-10H37z" fill="#ff9f43" stroke="#e8a91c" stroke-width="2.5" stroke-linejoin="round"/><path d="M48 16l3.2 6.6 7.3 1-5.3 5.1 1.3 7.2L48 32.5l-6.5 3.4 1.3-7.2-5.3-5.1 7.3-1z" fill="#fff"/></svg>
+        </div>
+        <div id="topperFilled">
+          <div id="topperCountWrap"></div>
+          <div class="topper-list" id="topperList"></div>
+        </div>
+        <div id="topperEmpty" class="topper-empty" style="display:none;">
+          <h3>Topper to be announced soon!</h3>
+          <p>The highest scorer for this quiz has not been announced yet. Finish the quiz, score your best — this celebration card could have <b>your</b> name on it!</p>
+        </div>
+        <p style="text-align:center; margin:18px 0 0;"><button class="btn lav" type="button" id="topperOkBtn">Wonderful!</button></p>
+      </div>
+    </div>
+
+    <a class="help-btn" href="https://wa.me/918709817607?text=Hi%2C%20I%20need%20help%20with%20the%20Chemistry-Quiz%20App." target="_blank" rel="noopener">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3M16 2v3"/><path d="M9 13v7M15 13v7M12 13v7"/><path d="M5 9a7 6 0 0 1 14 0c0 2.8-3.1 4-7 4S5 11.8 5 9z"/><path d="M5 10H2.5M21.5 10H19M6.5 15H3M21 15h-3.5"/></svg>
+      <span>If you need help or encounter a problem, Click Here</span>
+    </a>
+    <script>
+      "use strict";
+
+      /* ================= QUIZ REGISTRY =================
+         Quiz ID naming scheme (use this for every new quiz):
+           Chapter quizzes : CH<chapter 2-digit>-Q<quiz 2-digit>
+                             e.g. CH01-Q01, CH01-Q02 (2nd quiz from Ch.1),
+                                  CH02-Q01, CH03-Q01 ...
+           Master quizzes  : MASTER-Q<quiz 2-digit>
+                             e.g. MASTER-Q01 (all chapters combined)
+         To add a new quiz, copy one entry, give it the next ID in
+         this scheme, the next serial number and its own questions
+         array — the homepage list, NEW badge, one-attempt lock
+         (stored per Quiz ID) and report-card flow update themselves. */
+      var QUIZZES = [
+        {
+          id: "CH01-Q01",
+          serial: 1,
+          title: "Chemical Reactions and Equations — Activity Quiz",
+          chapter: "Chapter 1",
+          topic: "Chemical Reactions and Equations",
+          focus: "activities and reactions",
+          addedOn: "1 Dec 2026",
+          questions: "QUESTIONS_CH1"
+        },
+        {
+          id: "CH02-Q01",
+          serial: 2,
+          title: "Acids, Bases and Salts — Activity Quiz",
+          chapter: "Chapter 2",
+          topic: "Acids, Bases and Salts",
+          focus: "activities, indicators, pH and salts",
+          addedOn: "2 Dec 2026",
+          questions: "QUESTIONS_CH2"
+        }
+      ];
+
+      /* ================= TOPPERS — MANUAL ENTRIES =================
+         ★ TEACHER: THIS IS THE ONLY SECTION YOU EDIT FOR TOPPERS ★
+         One list per quiz, keyed by Quiz ID. Each quiz can have ANY
+         number of toppers — add one object per topper inside the
+         square brackets [ ] for that quiz. Every topper gets their
+         own card inside the congratulations popup, with the same
+         confetti, ribbons and trophy animation. This section is
+         visible to every student — anyone can tap "View Topper"
+         (label updates to "View Toppers" when there is more than one).
+
+         For each topper, the only field shown is reportImage (see
+         below) — the popup displays just the report-card picture, with
+         no written details. The other fields are kept only as your own
+         record of who topped:
+           name:         topper's full name, exactly as on the report card
+           roll:         topper's roll number (as text, e.g. "12")
+           score:        marks scored (number, out of 30)
+           grade:        grade from the report card, e.g. "A+"
+           percent:      percentage (number, e.g. 97)
+           completedOn:  date text, e.g. "2 Dec 2026"
+           remarks:      (optional) short congratulatory line; leave "" to use the default
+           photo:        (optional) topper's photo, shown only if there is
+                         no reportImage. Put the image file in the assets/
+                         folder and write "assets/topper-ch01-q01-1.jpg"
+                         here. Leave null if there is no image.
+           reportImage:  the full report-card screenshot. This picture is
+                         the ONLY thing shown in the popup for that topper —
+                         name, roll, score and grade are NOT written out,
+                         because they are already visible in the screenshot.
+                         Put the image file in the assets/ folder and write
+                         "assets/report-ch01-q01-1.jpg" here, or null.
+
+         Until toppers are decided, keep the list empty [ ] — students
+         will see "Topper to be announced soon!" for that quiz.
+         Example with TWO toppers for one quiz:
+           "CH01-Q01": [
+             { name: "Aarav Sharma", roll: "12", score: 29, grade: "A+", percent: 97, completedOn: "2 Dec 2026", remarks: "", photo: null, reportImage: null },
+             { name: "Priya Singh", roll: "18", score: 29, grade: "A+", percent: 97, completedOn: "2 Dec 2026", remarks: "", photo: null, reportImage: null }
+           ],
+         For a single topper, just put one object inside [ ].
+         (Older single-object entries without [ ] still work too.)
+      */
+      var TOPPERS = {
+        "CH01-Q01": [
+          { name: "Khushi kumari", roll: "14", score: 26, grade: "A", percent: 87, completedOn: "2 Dec 2026 at 7:12 pm", remarks: "", photo: null, reportImage: "assets/report-ch01-q01-khushi.jpg" },
+          { name: "Love kumar sah", roll: "12", score: 26, grade: "A", percent: 87, completedOn: "2 Dec 2026 at 3:15 pm", remarks: "", photo: null, reportImage: "assets/report-ch01-q01-love.jpg" },
+          { name: "Sagar Sinha", roll: "10", score: 26, grade: "A", percent: 87, completedOn: "2 Dec 2026 at 2:43 pm", remarks: "", photo: null, reportImage: "assets/report-ch01-q01-sagar.jpg" }
+        ],
+        "CH02-Q01": []
+      };
+
+      var QUESTIONS_CH1 = [
+        { act:"Activity 1.1 · Burning of Magnesium", q:"When a magnesium ribbon is burnt in air, the ash that is formed is —",
+          opts:["A black powder of magnesium carbide","A white powder of magnesium oxide","A yellow powder of magnesium nitride","A grey powder of magnesium carbonate"], a:1,
+          why:"Magnesium burns with a dazzling white flame and forms white magnesium oxide ash. 2Mg + O₂ → 2MgO." },
+        { act:"Activity 1.1 · Burning of Magnesium", q:"Before burning, a magnesium ribbon is cleaned by rubbing it with sandpaper. Why?",
+          opts:["To make the ribbon shine","To make the ribbon thinner","To remove the protective layer of magnesium oxide on its surface","To remove moisture from the ribbon"], a:2,
+          why:"A layer of basic magnesium oxide forms on the ribbon when it stays in air. Removing it lets the magnesium burn easily." },
+        { act:"Activity 1.1 · Burning of Magnesium", q:"The burning of magnesium ribbon in air is an example of a —",
+          opts:["Decomposition reaction","Combination reaction","Displacement reaction","Double displacement reaction"], a:1,
+          why:"Two reactants (Mg and O₂) combine to form a single product (MgO), so it is a combination reaction." },
+        { act:"Activity 1.3 · Zinc + Sulphuric Acid", q:"When zinc granules are added to dilute sulphuric acid, the gas evolved is —",
+          opts:["Oxygen","Carbon dioxide","Hydrogen","Sulphur dioxide"], a:2,
+          why:"Zn + H₂SO₄ → ZnSO₄ + H₂↑. Bubbles of hydrogen gas are seen around the zinc granules." },
+        { act:"Activity 1.3 · Zinc + Sulphuric Acid", q:"The gas evolved in Activity 1.3 can be tested because it —",
+          opts:["Turns lime water milky","Relights a glowing splinter","Burns with a pop sound","Smells like rotten eggs"], a:2,
+          why:"Hydrogen burns with a pop sound when a burning candle is brought near it. (Lime water turning milky tests CO₂, and a glowing splinter tests O₂.)" },
+        { act:"Activity 1.3 · Zinc + Sulphuric Acid", q:"During Activity 1.3, the test tube becomes warm to touch. This shows the reaction is —",
+          opts:["Endothermic","Exothermic","Photochemical","Reversible"], a:1,
+          why:"Heat is released during the reaction of zinc with dilute sulphuric acid, so it is an exothermic reaction." },
+        { act:"Activity 1.2 · Lead Nitrate + KI", q:"When potassium iodide solution is added to lead nitrate solution, the yellow precipitate formed is of —",
+          opts:["Potassium nitrate","Lead oxide","Iodine","Lead iodide"], a:3,
+          why:"Pb(NO₃)₂ + 2KI → PbI₂↓ + 2KNO₃. The yellow solid is lead iodide — a precipitation reaction." },
+        { act:"Activity 1.5 · Electrolysis of Water", q:"In the electrolysis of water, the ratio of hydrogen gas to oxygen gas collected by volume is —",
+          opts:["1 : 2","2 : 1","1 : 1","3 : 1"], a:1,
+          why:"Water decomposes into hydrogen and oxygen in the ratio 2 : 1 by volume — the test tube at the cathode fills up twice as fast." },
+        { act:"Activity 1.5 · Electrolysis of Water", q:"In the electrolysis of water, hydrogen gas is collected at the —",
+          opts:["Anode (positive electrode)","Cathode (negative electrode)","Bottom of the beaker","Both electrodes equally"], a:1,
+          why:"Hydrogen is collected at the cathode and oxygen at the anode. The volume of hydrogen is double the volume of oxygen." },
+        { act:"Activity 1.6 · Silver Chloride in Sunlight", q:"White silver chloride turns grey in sunlight because it decomposes to form —",
+          opts:["Silver oxide","Chlorine water","Silver metal","Silver nitrate"], a:2,
+          why:"2AgCl —sunlight→ 2Ag + Cl₂. The grey colour is due to the silver metal formed." },
+        { act:"Activity 1.6 · Silver Chloride in Sunlight", q:"Silver chloride and silver bromide are used in —",
+          opts:["Electroplating of jewellery","Galvanisation of iron","Black and white photography","Making of mirrors"], a:2,
+          why:"These silver salts decompose in light, which is the principle used in black and white photography." },
+        { act:"Activity 1.7 · Heating Copper Powder", q:"When copper powder is heated strongly in air, a black coating forms on it. The black substance is —",
+          opts:["Copper carbonate","Carbon soot","Copper sulphate","Copper(II) oxide"], a:3,
+          why:"2Cu + O₂ → 2CuO. Copper reacts with oxygen on heating to form black copper(II) oxide." },
+        { act:"Chapter 1 · Heating Lead Nitrate", q:"On heating lead nitrate powder in a test tube, the brown fumes evolved are of —",
+          opts:["Oxygen","Nitrogen dioxide","Carbon dioxide","Sulphur dioxide"], a:1,
+          why:"2Pb(NO₃)₂ → 2PbO + 4NO₂↑ + O₂↑. The brown fumes are nitrogen dioxide, and a crackling sound is also heard." },
+        { act:"Activity 1.10 · Iron Nail in CuSO₄", q:"An iron nail kept in blue copper sulphate solution gets a brown coating because —",
+          opts:["Iron starts rusting in the solution","Copper sulphate evaporates on the nail","Copper is displaced and deposited on the nail","The nail melts in the solution"], a:2,
+          why:"Fe + CuSO₄ → FeSO₄ + Cu. Iron, being more reactive, displaces copper, which coats the nail brown." },
+        { act:"Activity 1.10 · Iron Nail in CuSO₄", q:"In Activity 1.10, the blue colour of the solution slowly fades and turns green due to the formation of —",
+          opts:["Copper metal","Ferrous sulphate","Ferric oxide","Copper oxide"], a:1,
+          why:"Green ferrous sulphate (FeSO₄) solution is formed as iron displaces copper from copper sulphate." },
+        { act:"Activity 1.10 · Iron Nail in CuSO₄", q:"Iron is able to displace copper from copper sulphate solution because —",
+          opts:["Iron is less reactive than copper","Iron and copper are equally reactive","Iron is more reactive than copper","Copper is a non-metal"], a:2,
+          why:"A more reactive metal displaces a less reactive metal from its salt solution. Iron is more reactive than copper." },
+        { act:"Activity 1.9 · BaCl₂ + Na₂SO₄", q:"When barium chloride solution is mixed with sodium sulphate solution, the white precipitate formed is of —",
+          opts:["Sodium chloride","Barium sulphate","Barium oxide","Sulphur"], a:1,
+          why:"Na₂SO₄ + BaCl₂ → BaSO₄↓ + 2NaCl. The white precipitate is barium sulphate." },
+        { act:"Activity 1.9 · BaCl₂ + Na₂SO₄", q:"The reaction between sodium sulphate and barium chloride is an example of a —",
+          opts:["Combination reaction","Decomposition reaction","Displacement reaction","Double displacement reaction"], a:3,
+          why:"There is an exchange of ions between the two reactants (SO₄²⁻ and Cl⁻ swap partners), so it is a double displacement reaction." },
+        { act:"Activity 1.8 · AgNO₃ + NaCl", q:"When silver nitrate solution is added to sodium chloride solution, a white precipitate of — is formed.",
+          opts:["Silver chloride","Sodium nitrate","Silver oxide","Chlorine"], a:0,
+          why:"AgNO₃ + NaCl → AgCl↓ + NaNO₃. The white precipitate is silver chloride — a double displacement (precipitation) reaction." },
+        { act:"Activity 1.4 · Heating CuSO₄ Crystals", q:"The blue colour of copper sulphate crystals is due to —",
+          opts:["Impurities present in it","Copper metal present in it","Water of crystallisation","Sulphur present in it"], a:2,
+          why:"Blue copper sulphate is CuSO₄·5H₂O. On heating it loses its water of crystallisation and turns white." },
+        { act:"Activity 1.4 · Heating CuSO₄ Crystals", q:"How many molecules of water of crystallisation are present in one formula unit of copper sulphate?",
+          opts:["2","4","5","10"], a:2,
+          why:"The formula is CuSO₄·5H₂O — five water molecules. (Gypsum has 2 and washing soda has 10.)" },
+        { act:"Chapter 1 · Heating Ferrous Sulphate", q:"On strong heating, green ferrous sulphate crystals decompose to form reddish-brown ferric oxide along with —",
+          opts:["O₂ and CO₂","H₂ and O₂","Only SO₂ gas","SO₂ and SO₃ gases"], a:3,
+          why:"2FeSO₄ → Fe₂O₃ + SO₂↑ + SO₃↑. The smell of burning sulphur comes from these gases." },
+        { act:"Chapter 1 · Decomposition of Limestone", q:"When limestone is heated strongly, it forms quicklime and carbon dioxide. This is an example of a —",
+          opts:["Combination reaction","Decomposition reaction","Displacement reaction","Double displacement reaction"], a:1,
+          why:"CaCO₃ —heat→ CaO + CO₂. A single reactant breaks down into two products — a decomposition reaction. Quicklime is used in cement manufacture." },
+        { act:"Chapter 1 · Slaking of Lime", q:"Quicklime reacts with water to form slaked lime with the release of a lot of heat. This reaction is —",
+          opts:["Decomposition and endothermic","Displacement and exothermic","Combination and exothermic","Double displacement and endothermic"], a:2,
+          why:"CaO + H₂O → Ca(OH)₂ + heat. Two substances combine into one and heat is released, so it is a combination and exothermic reaction." },
+        { act:"Chapter 1 · Exothermic Reactions", q:"Respiration is considered to be an —",
+          opts:["Endothermic reaction","Exothermic reaction","Only a decomposition reaction","Photochemical reaction"], a:1,
+          why:"C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + energy. Energy is released, so respiration is exothermic." },
+        { act:"Chapter 1 · Oxidation & Reduction", q:"In the reaction CuO + H₂ → Cu + H₂O, the substance that is reduced is —",
+          opts:["H₂","CuO","Cu","H₂O"], a:1,
+          why:"CuO loses oxygen to form Cu, so copper oxide is reduced. Hydrogen gains oxygen, so it is oxidised." },
+        { act:"Chapter 1 · Oxidation & Reduction", q:"In the reaction ZnO + C → Zn + CO, the substance that gets oxidised is —",
+          opts:["ZnO","Carbon","Zn","CO"], a:1,
+          why:"Carbon gains oxygen to form CO, so carbon is oxidised. ZnO loses oxygen, so it is reduced (carbon is the reducing agent)." },
+        { act:"Chapter 1 · Corrosion", q:"Rust formed on iron articles is chemically —",
+          opts:["FeO","Fe₃O₄","Fe₂O₃·xH₂O","Fe(OH)₂"], a:2,
+          why:"Rust is hydrated iron(III) oxide, Fe₂O₃·xH₂O. Painting, oiling, greasing and galvanisation prevent rusting." },
+        { act:"Chapter 1 · Rancidity", q:"Manufacturers flush packets of chips with nitrogen gas in order to —",
+          opts:["Make the packet look full","Prevent oxidation of the fats and oils in the chips","Add flavour to the chips","Keep the chips warm"], a:1,
+          why:"Nitrogen provides an inert atmosphere so the oils and fats do not get oxidised and turn rancid." },
+        { act:"Chapter 1 · Precipitation Reactions", q:"A chemical reaction in which an insoluble substance (a precipitate) is formed is called a —",
+          opts:["Neutralisation reaction","Precipitation reaction","Rancidity reaction","Corrosion reaction"], a:1,
+          why:"Reactions like Pb(NO₃)₂ + 2KI → PbI₂↓ + 2KNO₃ form an insoluble salt, so they are called precipitation reactions." }
+      ];
+
+      var QUESTIONS_CH2 = [
+        { act:"Activity 2.1 · Indicators", q:"When a few drops of an acid are added to blue litmus solution, the colour changes to —",
+          opts:["Green","Red","Yellow","No change"], a:1,
+          why:"Acids turn blue litmus red. Bases turn red litmus blue — litmus is a natural indicator from lichens." },
+        { act:"Activity 2.1 · Indicators", q:"Phenolphthalein solution in a basic (alkaline) solution becomes —",
+          opts:["Colourless","Blue","Pink","Orange"], a:2,
+          why:"Phenolphthalein is colourless in acid and neutral solutions, but turns pink in a basic solution." },
+        { act:"Activity 2.1 · Indicators", q:"Methyl orange indicator in an acidic solution gives a —",
+          opts:["Blue colour","Green colour","Red colour","Colourless solution"], a:2,
+          why:"Methyl orange is red in acid and yellow in a basic solution. It is a synthetic indicator." },
+        { act:"Activity 2.2 · Olfactory Indicators", q:"A strip of cloth soaked in onion extract is kept in dilute sodium hydroxide solution. Its smell —",
+          opts:["Becomes stronger","Changes to a fruity smell","Cannot be detected / disappears","Turns the cloth blue"], a:2,
+          why:"Onion is an olfactory indicator — its smell cannot be detected in a basic solution, but remains in an acidic solution." },
+        { act:"Activity 2.2 · Olfactory Indicators", q:"Vanilla essence is used as an olfactory indicator because its smell —",
+          opts:["Disappears in an acidic solution","Disappears in a basic solution","Increases in both acid and base","Changes colour in acid"], a:1,
+          why:"The smell of vanilla essence (and clove oil) cannot be detected in a basic solution, but stays the same in acid." },
+        { act:"Chapter 2 · Acid + Metal", q:"When dilute sulphuric acid reacts with zinc granules, the gas that burns with a pop sound is —",
+          opts:["Carbon dioxide","Oxygen","Hydrogen","Chlorine"], a:2,
+          why:"Acid + Metal → Salt + Hydrogen gas. Zn + H₂SO₄ → ZnSO₄ + H₂↑, and hydrogen burns with a pop sound." },
+        { act:"Chapter 2 · Acid + Carbonate", q:"When dilute hydrochloric acid is added to calcium carbonate, the gas evolved that turns lime water milky is —",
+          opts:["Hydrogen","Carbon dioxide","Oxygen","Hydrogen chloride"], a:1,
+          why:"Metal carbonate + Acid → Salt + Carbon dioxide + Water. CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂↑." },
+        { act:"Chapter 2 · CO₂ + Lime Water", q:"On passing excess carbon dioxide through lime water, the milkiness disappears because —",
+          opts:["Calcium carbonate evaporates","Soluble calcium hydrogen carbonate is formed","Lime water becomes acidic and colourless","Carbon dioxide stops reacting"], a:1,
+          why:"CaCO₃ + H₂O + CO₂ → Ca(HCO₃)₂. Calcium hydrogen carbonate is soluble in water, so the milkiness disappears." },
+        { act:"Chapter 2 · Base + Metal", q:"When zinc granules are heated with sodium hydroxide solution, the gas evolved is —",
+          opts:["Oxygen","Hydrogen","Sodium vapour","No gas is evolved"], a:1,
+          why:"2NaOH + Zn → Na₂ZnO₂ + H₂↑. Some metals react with bases to give hydrogen gas and a salt (here, sodium zincate). Note: this does not happen with all metals." },
+        { act:"Activity 2.4 · HCl Gas", q:"Dry HCl gas does NOT change the colour of dry blue litmus paper because —",
+          opts:["HCl is not an acid","Acids show acidic behaviour only when H⁺ ions separate in water","Litmus does not work with gases","Dry litmus is always blue"], a:1,
+          why:"HCl shows acidic behaviour only in aqueous solution, where it forms H₃O⁺ ions. Dry HCl gas has no H⁺ ions separated from it." },
+        { act:"Activity 2.5 · Conductivity", q:"A bulb in a circuit glows when the electrodes are dipped in dilute hydrochloric acid, but not in distilled water, because —",
+          opts:["Distilled water is an insulator for all circuits","The acid solution contains ions that carry current","Distilled water absorbs electricity","The acid makes the bulb hotter"], a:1,
+          why:"Acid and base solutions contain ions (H₃O⁺, Cl⁻ etc.) that conduct electricity. Distilled water has almost no ions, so the bulb does not glow. Rainwater does conduct because it has dissolved acids." },
+        { act:"Chapter 2 · Acids in Water", q:"When an acid is dissolved in water, the ions mainly responsible for its acidic properties are —",
+          opts:["OH⁻ ions","H₃O⁺ (hydronium) ions","Na⁺ ions","CO₃²⁻ ions"], a:1,
+          why:"HCl + H₂O → H₃O⁺ + Cl⁻. It is the hydronium ion, H₃O⁺, that gives acids their characteristic properties. Bases give OH⁻ ions in water." },
+        { act:"Chapter 2 · Dilution", q:"While diluting an acid, it is recommended that —",
+          opts:["Water is added to the acid quickly","The acid is added to water, with constant stirring","The acid is heated before mixing","No precaution is needed"], a:1,
+          why:"Mixing an acid with water is highly exothermic. Adding water to a concentrated acid can make the mixture splash out and cause burns — so acid is always added slowly to water." },
+        { act:"Activity 2.6 · pH Paper", q:"A solution turns universal indicator / pH paper orange-red, showing pH about 2. The solution is —",
+          opts:["Strongly basic","Weakly basic","Strongly acidic","Neutral"], a:2,
+          why:"pH less than 7 is acidic, and the lower the pH, the stronger the acid. pH about 2 (like lemon juice / dilute HCl) is strongly acidic." },
+        { act:"Chapter 2 · pH Scale", q:"On the pH scale, a neutral solution like pure water has a pH of —",
+          opts:["0","1","7","14"], a:2,
+          why:"The pH scale runs from 0 (very acidic) to 14 (very alkaline). pH 7 is neutral, below 7 is acidic and above 7 is basic." },
+        { act:"Chapter 2 · pH & Tooth Decay", q:"Tooth decay starts when the pH of the mouth falls below —",
+          opts:["7.5","6.5","5.5","4.5"], a:2,
+          why:"Tooth enamel (calcium hydroxyapatite) is corroded when the mouth pH falls below 5.5, because bacteria produce acid from sugar. Toothpastes, being basic, neutralise the excess acid." },
+        { act:"Chapter 2 · Antacids", q:"An antacid tablet gives relief from acidity in the stomach because it contains a mild base like —",
+          opts:["Sodium chloride","Magnesium hydroxide","Hydrochloric acid","Citric acid"], a:1,
+          why:"Excess HCl in the stomach causes acidity and pain. Magnesium hydroxide, a mild base, neutralises the excess acid." },
+        { act:"Chapter 2 · Natural Acids", q:"The acid present in a sting of a nettle plant (and an ant sting), whose effect can be neutralised by baking soda, is —",
+          opts:["Acetic acid","Citric acid","Methanoic (formic) acid","Lactic acid"], a:2,
+          why:"Ant sting and nettle leaf hairs inject methanoic acid, causing burning pain. A mild base like baking soda gives relief. (Curd has lactic acid, vinegar has acetic acid, lemon has citric acid.)" },
+        { act:"Chapter 2 · Natural Acids", q:"Which pair is correctly matched?",
+          opts:["Vinegar — Lactic acid","Curd — Acetic acid","Tamarind — Tartaric acid","Lemon — Oxalic acid"], a:2,
+          why:"Tamarind contains tartaric acid. Vinegar has acetic acid, curd has lactic acid, lemon/orange have citric acid, and tomato has oxalic acid." },
+        { act:"Chapter 2 · Chlor-alkali", q:"When electricity is passed through brine (concentrated sodium chloride solution), the products are —",
+          opts:["Only sodium metal and chlorine","Sodium hydroxide, chlorine and hydrogen","Sodium carbonate and hydrogen","Bleaching powder and water"], a:1,
+          why:"2NaCl + 2H₂O → 2NaOH + Cl₂↑ + H₂↑. This is the chlor-alkali process — chlorine at the anode, hydrogen at the cathode, NaOH near the cathode." },
+        { act:"Chapter 2 · Bleaching Powder", q:"Bleaching powder is produced by the action of chlorine on —",
+          opts:["Quicklime","Dry slaked lime","Washing soda","Gypsum"], a:1,
+          why:"Ca(OH)₂ + Cl₂ → CaOCl₂ + H₂O. Bleaching powder is used for bleaching cotton and wood pulp, and as a disinfectant for drinking water." },
+        { act:"Chapter 2 · Baking Soda", q:"Baking soda, used to make cakes soft and spongy and as an antacid, is —",
+          opts:["Na₂CO₃·10H₂O","NaHCO₃","CaOCl₂","CaSO₄·½H₂O"], a:1,
+          why:"Baking soda is sodium hydrogen carbonate, NaHCO₃. On heating, 2NaHCO₃ → Na₂CO₃ + H₂O + CO₂↑ — the CO₂ makes cakes rise and become soft and spongy." },
+        { act:"Chapter 2 · Washing Soda", q:"Washing soda, used to remove permanent hardness of water and in glass, soap and paper industries, is —",
+          opts:["Sodium hydrogen carbonate","Sodium carbonate decahydrate, Na₂CO₃·10H₂O","Calcium oxychloride","Sodium hydroxide"], a:1,
+          why:"Washing soda is Na₂CO₃·10H₂O — it has 10 molecules of water of crystallisation. Its solution is basic and turns red litmus blue." },
+        { act:"Chapter 2 · Plaster of Paris", q:"Plaster of Paris is obtained by heating gypsum at 373 K. Its formula is —",
+          opts:["CaSO₄·2H₂O","CaSO₄·5H₂O","CaSO₄·½H₂O","CaCO₃"], a:2,
+          why:"CaSO₄·2H₂O —373K→ CaSO₄·½H₂O + 1½H₂O. On mixing with water, Plaster of Paris sets back into hard gypsum — used for casts, toys and decorations. It must be stored moisture-proof." },
+        { act:"Chapter 2 · Water of Crystallisation", q:"Blue copper sulphate crystals turn white on strong heating because they —",
+          opts:["Melt and freeze again","Lose their water of crystallisation","React with air","Gain water from air"], a:1,
+          why:"CuSO₄·5H₂O —heat→ CuSO₄ + 5H₂O. Hydrated copper sulphate is blue; the anhydrous salt left behind is white. Adding water makes it blue again." },
+        { act:"Chapter 2 · Neutralisation", q:"When hydrochloric acid is added drop by drop to sodium hydroxide with phenolphthalein, at neutralisation the pink colour —",
+          opts:["Becomes darker pink","Changes to blue","Disappears (becomes colourless)","Changes to green permanently"], a:2,
+          why:"Acid + Base → Salt + Water. NaOH with phenolphthalein is pink; as HCl neutralises it, the pink colour disappears at the end point." },
+        { act:"Chapter 2 · Acid + Metal Oxide", q:"Black copper(II) oxide added to warm dilute hydrochloric acid gives a solution whose colour is —",
+          opts:["Pink","Blue-green","Yellow","Colourless"], a:1,
+          why:"Metal oxide + Acid → Salt + Water. CuO + 2HCl → CuCl₂ + H₂O — the blue-green colour is due to copper(II) chloride formed. Metal oxides are basic in nature." },
+        { act:"Chapter 2 · Non-metal Oxides", q:"Carbon dioxide gas passed through water turns blue litmus red, showing that —",
+          opts:["All gases are acidic","Non-metal oxides are acidic in nature","Water is an acid","Litmus is faulty"], a:1,
+          why:"CO₂ + H₂O → H₂CO₃ (carbonic acid). Non-metal oxides are acidic, while metal oxides are generally basic." },
+        { act:"Chapter 2 · pH of Salts", q:"An aqueous solution of common salt (sodium chloride) turns —",
+          opts:["Blue litmus red","Red litmus blue","Neither litmus — it is neutral, pH 7","Both litmus papers yellow"], a:2,
+          why:"NaCl is a salt of a strong acid (HCl) and a strong base (NaOH), so its solution is neutral with pH 7. Salts of strong acid + weak base are acidic, and weak acid + strong base are basic." },
+        { act:"Chapter 2 · pH in Daily Life", q:"A farmer treats soil that is too acidic for good plant growth by adding —",
+          opts:["Common salt","Quicklime / slaked lime / chalk","Vinegar","Gypsum crystals only for colour"], a:1,
+          why:"Plants grow best at pH close to 7. Quicklime, slaked lime or chalk (calcium carbonate) are bases that neutralise excess acidity in the soil." }
+      ];
+
+      /* ================= STATE ================= */
+      var QUESTION_SECONDS = 30;
+      var STORAGE_PREFIX = "chemquest_attempt_";
+      var attempts = {};        // quizId -> result record (persisted in localStorage, keyed by quiz ID)
+
+      function storageKey(quizId){ return STORAGE_PREFIX + quizId; }
+      function saveAttempt(rec){
+        try {
+          var payload = {
+            quizId: rec.quizId,
+            serial: rec.serial,
+            title: rec.title,
+            name: rec.name,
+            roll: rec.roll,
+            photo: rec.photo || null,
+            answers: rec.answers,
+            correct: rec.correct,
+            answered: rec.answered,
+            grade: rec.grade || null,
+            remarks: rec.remarks || null,
+            percent: (typeof rec.percent === "number" ? rec.percent : null),
+            completedAt: (rec.completedAt instanceof Date ? rec.completedAt.toISOString() : rec.completedAt)
+          };
+          localStorage.setItem(storageKey(rec.quizId), JSON.stringify(payload));
+        } catch (e) {
+          try {
+            var fallback = {
+              quizId: rec.quizId, serial: rec.serial, title: rec.title,
+              name: rec.name, roll: rec.roll, photo: null,
+              answers: rec.answers, correct: rec.correct, answered: rec.answered,
+              grade: rec.grade || null, remarks: rec.remarks || null,
+              percent: (typeof rec.percent === "number" ? rec.percent : null),
+              completedAt: (rec.completedAt instanceof Date ? rec.completedAt.toISOString() : rec.completedAt)
+            };
+            localStorage.setItem(storageKey(rec.quizId), JSON.stringify(fallback));
+          } catch (e2) { /* storage unavailable - attempt stays in memory for this visit */ }
+        }
+      }
+      function loadAttempts(){
+        attempts = {};
+        QUIZZES.forEach(function(qz){
+          try {
+            var raw = localStorage.getItem(storageKey(qz.id));
+            if (!raw && qz.id === "CH01-Q01"){
+              // Migrate an attempt saved under the old ID "CHEM-01" to the new ID scheme
+              var legacyRaw = localStorage.getItem(storageKey("CHEM-01"));
+              if (legacyRaw){
+                try { var lp = JSON.parse(legacyRaw); lp.quizId = qz.id; raw = JSON.stringify(lp); localStorage.setItem(storageKey(qz.id), raw); } catch (le) { raw = legacyRaw; }
+              }
+            }
+            if (!raw) return;
+            var data = JSON.parse(raw);
+            if (!data || !data.quizId) return;
+            var total = 30;
+            var correct = (typeof data.correct === "number" ? data.correct : 0);
+            var pct = (typeof data.percent === "number" ? data.percent : Math.round((correct / total) * 100));
+            var gr = gradeFor(pct);
+            attempts[data.quizId] = {
+              quizId: data.quizId,
+              serial: data.serial,
+              title: data.title,
+              name: data.name || "",
+              roll: data.roll || "",
+              photo: data.photo || null,
+              answers: Array.isArray(data.answers) ? data.answers : [],
+              correct: correct,
+              answered: (typeof data.answered === "number" ? data.answered : 0),
+              grade: data.grade || gr.g,
+              remarks: data.remarks || gr.remark,
+              percent: pct,
+              completedAt: data.completedAt ? new Date(data.completedAt) : new Date()
+            };
+          } catch (e) { /* ignore corrupted or unavailable storage entry */ }
+        });
+      }
+      var student = { name:"", roll:"", photo:null };
+      var currentQuiz = null;
+      var run = null;           // active quiz run
+      var qTimer = null;
+
+      function $(id){ return document.getElementById(id); }
+      function showScreen(id){
+        var screens = document.querySelectorAll(".screen");
+        for (var i=0;i<screens.length;i++) screens[i].classList.remove("active");
+        $(id).classList.add("active");
+        window.scrollTo({ top:0, behavior:"smooth" });
+      }
+      function esc(s){
+        return String(s).replace(/[&<>"']/g, function(c){
+          return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c];
+        });
+      }
+      function fmtDateTime(d){
+        return d.toLocaleDateString("en-IN", { day:"numeric", month:"short", year:"numeric" }) +
+               " at " + d.toLocaleTimeString("en-IN", { hour:"numeric", minute:"2-digit" });
+      }
+
+      /* ================= THEME TOGGLE ================= */
+      var themeToggle = $("themeToggle");
+      var themeSweep = $("themeSweep");
+      var sweepTimer = null;
+      function setTheme(t){ document.documentElement.setAttribute("data-theme", t); }
+      function playThemeSweep(next){
+        if (!themeSweep) return;
+        if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        themeSweep.classList.remove("to-light", "to-dark", "is-playing");
+        void themeSweep.offsetWidth; // restart the CSS animations from the beginning
+        themeSweep.classList.add(next === "light" ? "to-light" : "to-dark");
+        themeSweep.classList.add("is-playing");
+        if (sweepTimer) clearTimeout(sweepTimer);
+        sweepTimer = setTimeout(function(){
+          themeSweep.classList.remove("to-light", "to-dark", "is-playing");
+        }, 1750);
+      }
+      setTheme("light"); // Open in light (day) mode by default — students can toggle to night mode anytime.
+      themeToggle.addEventListener("click", function(){
+        var cur = document.documentElement.getAttribute("data-theme");
+        var next = cur === "dark" ? "light" : "dark";
+        playThemeSweep(next);
+        setTheme(next);
+      });
+
+      /* ================= BACKDROP DECOR ================= */
+      (function buildBackdrop(){
+        var b = $("bubbles"), sizes = [16,24,34,20,28,14,38,22,18,30,15,26];
+        for (var i=0;i<16;i++){
+          var s = document.createElement("span");
+          var sz = sizes[i % sizes.length];
+          // On small (mobile) screens keep bubbles large enough to be clearly visible
+          if (window.innerWidth && window.innerWidth < 640) sz = Math.max(sz, 20);
+          s.style.width = sz+"px"; s.style.height = sz+"px";
+          s.style.left = (2 + i*6.2) + "%";
+          s.style.animationDuration = (10 + (i%5)*3) + "s";
+          s.style.animationDelay = (-i*1.9) + "s";
+          b.appendChild(s);
+        }
+        var sf = $("starfield");
+        for (var j=0;j<42;j++){
+          var st = document.createElement("i");
+          st.style.left = ((j*37)%100) + "%";
+          st.style.top = ((j*53)%100) + "%";
+          st.style.animationDelay = ((j%9)*0.3) + "s";
+          sf.appendChild(st);
+        }
+      })();
+
+      /* ================= HOME: QUIZ LIST ================= */
+      function getToppersList(quizId){
+        if (typeof TOPPERS === "undefined" || !TOPPERS[quizId]) return [];
+        var raw = TOPPERS[quizId];
+        if (Array.isArray(raw)) return raw.filter(function(t){ return t && t.name; });
+        if (raw && raw.name) return [raw];
+        return [];
+      }
+      function renderQuizList(){
+        var list = $("quizList");
+        list.innerHTML = "";
+        QUIZZES.forEach(function(qz){
+          var done = attempts[qz.id];
+          var topperCount = getToppersList(qz.id).length;
+          var topperLabel = topperCount > 1 ? ("🏆 View Toppers (" + topperCount + ")") : "🏆 View Topper";
+          var card = document.createElement("div");
+          card.className = "quiz-card";
+          var html = "";
+          if (!done) html += '<span class="new-badge">NEW</span>';
+          html += '<div class="serial"><span><small>QUIZ NO.</small><b>' + (qz.serial < 10 ? "0" : "") + qz.serial + '</b></span></div>';
+          html += '<div style="flex:1; min-width:220px;">';
+          html += "<h3>" + esc(qz.title) + "</h3>";
+          html += '<div class="meta"><span>' + esc(qz.chapter) + '</span><span>·</span><span>30 Questions</span><span>·</span><span>15 Minutes</span><span>·</span><span>Added on ' + esc(qz.addedOn) + '</span><span>·</span><span>Quiz ID: ' + esc(qz.id) + "</span></div>";
+          if (done){
+            html += '<div class="actions"><span class="done-badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Completed</span>' +
+                    '<button class="btn sky" type="button" data-report="' + qz.id + '">View Report Card</button>' +
+                    '<button class="btn topper-btn" type="button" data-topper="' + qz.id + '">' + topperLabel + '</button></div>';
+            html += '<p class="done-info">You have already completed this quiz.<br />Quiz ID: <b>' + esc(qz.id) + '</b> · Completed on <b>' + esc(fmtDateTime(done.completedAt)) + '</b><br />Student: <b>' + esc(done.name) + '</b> · Roll No. <b>' + esc(done.roll) + '</b> · Score: <b>' + done.correct + '/30</b></p>';
+          } else {
+            html += '<div class="actions"><button class="btn" type="button" data-start="' + qz.id + '">Start Quiz</button><button class="btn topper-btn" type="button" data-topper="' + qz.id + '">' + topperLabel + '</button><span class="hint" style="margin:0;">One attempt only — make it count!</span></div>';
+          }
+          html += "</div>";
+          card.innerHTML = html;
+          list.appendChild(card);
+        });
+        var starts = list.querySelectorAll("[data-start]");
+        for (var i=0;i<starts.length;i++){
+          starts[i].addEventListener("click", function(){
+            var id = this.getAttribute("data-start");
+            for (var k=0;k<QUIZZES.length;k++) if (QUIZZES[k].id === id) currentQuiz = QUIZZES[k];
+            showScreen("screen-details");
+          });
+        }
+        var reports = list.querySelectorAll("[data-report]");
+        for (var j=0;j<reports.length;j++){
+          reports[j].addEventListener("click", function(){
+            var rec = attempts[this.getAttribute("data-report")];
+            if (rec) renderReport(rec);
+          });
+        }
+        var toppers = list.querySelectorAll("[data-topper]");
+        for (var t=0;t<toppers.length;t++){
+          toppers[t].addEventListener("click", function(){
+            openTopper(this.getAttribute("data-topper"));
+          });
+        }
+      }
+
+      /* ================= DYNAMIC INSTRUCTIONS =================
+         Instructions are generated from the selected quiz, so the
+         chapter / topic line is never stuck to one chapter. Every
+         other point (timing, one attempt, no going back) is common
+         to all quizzes and stays the same. */
+      function updateInstructions(){
+        if (!currentQuiz) return;
+        var lead = $("instrLead");
+        if (lead) lead.textContent = "This quiz is based on the activities of NCERT " + currentQuiz.chapter + " — " + currentQuiz.topic + ". It takes just 15 minutes.";
+        var first = $("instrFirst");
+        if (first) first.innerHTML = "<b>30 questions</b>, all from the " + esc(currentQuiz.chapter) + " " + esc(currentQuiz.focus) + ".<br /><small>Quiz: " + esc(currentQuiz.title) + " · Quiz ID: " + esc(currentQuiz.id) + ". Every question has 4 options — pick the one correct answer.</small>";
+      }
+
+      /* ================= TOPPER CARD ================= */
+      function topperConfettiBurst(){
+        var card = $("topperCard");
+        if (!card) return;
+        if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        var colors = ["#ff6fa5","#3aa7e8","#22bfa0","#ff9f43","#8b7ff0","#ffd93b"];
+        for (var i=0;i<44;i++){
+          var bit = document.createElement("span");
+          bit.className = "topper-confetti-bit";
+          var sz = 6 + (i % 4) * 3;
+          bit.style.left = (4 + ((i * 47) % 92)) + "%";
+          bit.style.width = sz + "px";
+          bit.style.height = (i % 3 === 0 ? sz : sz * 0.45) + "px";
+          if (i % 4 === 0) bit.style.borderRadius = "50%";
+          bit.style.background = colors[i % colors.length];
+          bit.style.animationDuration = (1.5 + (i % 5) * 0.28) + "s";
+          bit.style.animationDelay = ((i % 10) * 0.07) + "s";
+          card.appendChild(bit);
+          (function(el){ setTimeout(function(){ if (el.parentNode) el.parentNode.removeChild(el); }, 3400); })(bit);
+        }
+        confetti();
+      }
+      function openTopper(quizId){
+        var qz = null;
+        for (var i=0;i<QUIZZES.length;i++) if (QUIZZES[i].id === quizId) qz = QUIZZES[i];
+        if (!qz) return;
+        var toppers = getToppersList(quizId);
+        var isMulti = toppers.length > 1;
+        var ribbons = document.querySelectorAll("#topperCard .ribbon");
+        for (var r=0;r<ribbons.length;r++) ribbons[r].textContent = isMulti ? "TOPPERS" : "TOPPER";
+        $("topperTitle").textContent = isMulti ? "Congratulations, Toppers!" : "Congratulations!";
+        $("topperQuizLine").textContent = qz.chapter + " · " + qz.topic + " · Quiz ID: " + qz.id + (isMulti ? " · " + toppers.length + " Toppers" : " · Quiz Topper");
+        var filled = $("topperFilled"), empty = $("topperEmpty");
+        var listEl = $("topperList");
+        var countWrap = $("topperCountWrap");
+        var cardForLayout = $("topperCard");
+        if (cardForLayout) cardForLayout.classList.toggle("has-multi", isMulti);
+        if (listEl){
+          listEl.classList.toggle("multi", isMulti);
+          listEl.style.setProperty("--cols", String(Math.max(toppers.length, 1)));
+        }
+        if (toppers.length){
+          filled.style.display = "";
+          empty.style.display = "none";
+          if (countWrap) countWrap.innerHTML = "";
+          listEl.innerHTML = "";
+          toppers.forEach(function(top){
+            var imgSrc = top.reportImage || top.photo;
+            if (!imgSrc) return;
+            var entry = document.createElement("div");
+            entry.className = "topper-entry";
+            entry.innerHTML = '<div class="topper-photo report-img"><img src="' + esc(imgSrc) + '" alt="Report card of ' + esc(top.name) + '" /></div>';
+            listEl.appendChild(entry);
+          });
+        } else {
+          filled.style.display = "none";
+          empty.style.display = "";
+          if (listEl) listEl.innerHTML = "";
+          if (countWrap) countWrap.innerHTML = "";
+          var emptyTitle = empty.querySelector("h3");
+          if (emptyTitle) emptyTitle.textContent = "Toppers to be announced soon!";
+          var emptyText = empty.querySelector("p");
+          if (emptyText) emptyText.innerHTML = 'The highest scorers for this quiz have not been announced yet. Finish the quiz, score your best — this celebration could have <b>your</b> name on it, with your own card!';
+        }
+        var modal = $("topperModal");
+        modal.classList.add("open");
+        modal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+        var cardEl = $("topperCard");
+        if (cardEl) cardEl.scrollTop = 0;
+        topperConfettiBurst();
+      }
+      function closeTopper(){
+        var modal = $("topperModal");
+        modal.classList.remove("open");
+        modal.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+      }
+      $("topperClose").addEventListener("click", closeTopper);
+      $("topperBackdrop").addEventListener("click", closeTopper);
+      $("topperOkBtn").addEventListener("click", closeTopper);
+      document.addEventListener("keydown", function(ev){ if (ev.key === "Escape" && $("topperModal").classList.contains("open")) closeTopper(); });
+
+      /* ================= DETAILS FORM ================= */
+      $("studentName").addEventListener("input", function(){
+        var v = this.value.trim();
+        $("avatarInitial").textContent = v ? v.charAt(0).toUpperCase() : "?";
+      });
+      $("selfieInput").addEventListener("change", function(){
+        var file = this.files && this.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function(){
+          student.photo = reader.result;
+          $("avatarPreview").innerHTML = '<img src="' + student.photo + '" alt="Your photo" />';
+        };
+        reader.readAsDataURL(file);
+      });
+      $("detailsBack").addEventListener("click", function(){ showScreen("screen-home"); });
+      $("detailsForm").addEventListener("submit", function(ev){
+        ev.preventDefault();
+        var name = $("studentName").value.trim();
+        var roll = $("studentRoll").value.trim();
+        var err = $("detailsError");
+        if (!name || !roll){
+          err.textContent = "Please fill in both your name and your roll number to continue.";
+          err.classList.add("show");
+          return;
+        }
+        err.classList.remove("show");
+        student.name = name;
+        student.roll = roll;
+        if (!student.photo) $("avatarInitial").textContent = name.charAt(0).toUpperCase();
+        updateInstructions();
+        showScreen("screen-instructions");
+      });
+      $("instrBack").addEventListener("click", function(){ showScreen("screen-details"); });
+
+      /* ================= ADMIN LOGIN (placeholder) =================
+         The admin area is not active yet — management features will be
+         added here later. For now the form simply acknowledges the
+         sign-in attempt; no credentials are checked or stored. */
+      $("adminBtn").addEventListener("click", function(){ showScreen("screen-admin"); });
+      $("adminBack").addEventListener("click", function(){ showScreen("screen-home"); });
+      $("adminForm").addEventListener("submit", function(ev){
+        ev.preventDefault();
+        var note = $("adminNote");
+        var id = $("adminId").value.trim();
+        var pass = $("adminPass").value;
+        if (!id || !pass){
+          note.textContent = "Please enter both your login ID and your password.";
+        } else {
+          note.textContent = "Sorry, You Are Not Authorized To Access This";
+        }
+        note.classList.add("show");
+      });
+
+      /* ================= QUIZ ENGINE ================= */
+      function startQuiz(){
+        run = {
+          quiz: currentQuiz,
+          questions: window[currentQuiz.questions],
+          idx: 0,
+          answers: [],
+          selected: null,
+          secondsLeft: QUESTION_SECONDS,
+          totalLeft: QUESTION_SECONDS * 30,
+          finished: false
+        };
+        showScreen("screen-quiz");
+        renderQuestion();
+        qTimer = setInterval(tick, 1000);
+      }
+      $("startQuizBtn").addEventListener("click", startQuiz);
+
+      function tick(){
+        if (!run || run.finished) return;
+        run.secondsLeft--;
+        run.totalLeft--;
+        updateTimers();
+        if (run.secondsLeft <= 0) advance();
+      }
+      function updateTimers(){
+        var s = Math.max(0, run.secondsLeft);
+        $("ringNum").textContent = s;
+        var C = 169.6;
+        $("ringFg").style.strokeDashoffset = (C * (1 - s / QUESTION_SECONDS)).toFixed(1);
+        $("ringBox").classList.toggle("low", s <= 10);
+        var t = Math.max(0, run.totalLeft);
+        var mm = Math.floor(t / 60), ss = t % 60;
+        $("totalTimer").textContent = "Total time left: " + mm + ":" + (ss < 10 ? "0" : "") + ss;
+        $("totalTimer").classList.toggle("low", t <= 60);
+      }
+      function renderQuestion(){
+        var item = run.questions[run.idx];
+        run.selected = null;
+        run.secondsLeft = QUESTION_SECONDS;
+        $("qNow").textContent = run.idx + 1;
+        $("progressFill").style.width = ((run.idx / run.questions.length) * 100) + "%";
+        $("qTag").textContent = item.act;
+        $("qText").textContent = item.q;
+        var box = $("qOpts");
+        box.innerHTML = "";
+        var letters = ["A","B","C","D"];
+        item.opts.forEach(function(optText, i){
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "opt";
+          b.innerHTML = '<span class="letter">' + letters[i] + '</span><span>' + esc(optText) + "</span>";
+          b.addEventListener("click", function(){
+            run.selected = i;
+            var all = box.querySelectorAll(".opt");
+            for (var k=0;k<all.length;k++) all[k].classList.remove("selected");
+            b.classList.add("selected");
+          });
+          box.appendChild(b);
+        });
+        $("nextBtn").textContent = run.idx === run.questions.length - 1 ? "Finish Quiz" : "Next Question";
+        updateTimers();
+      }
+      function advance(){
+        if (!run || run.finished) return;
+        run.answers[run.idx] = (run.selected === null ? -1 : run.selected);
+        if (run.idx >= run.questions.length - 1){
+          finishRun();
+          return;
+        }
+        run.idx++;
+        renderQuestion();
+      }
+      $("nextBtn").addEventListener("click", advance);
+
+      function finishRun(){
+        run.finished = true;
+        clearInterval(qTimer);
+        var answered = 0;
+        for (var i=0;i<run.answers.length;i++) if (run.answers[i] >= 0) answered++;
+        $("miniAnswered").textContent = answered;
+        $("miniSkipped").textContent = run.questions.length - answered;
+        showScreen("screen-submit");
+      }
+
+      /* ================= GRADING & REPORT CARD ================= */
+      function gradeFor(pct){
+        var chLabel = (currentQuiz && currentQuiz.chapter) ? currentQuiz.chapter : "this chapter";
+        if (pct >= 90) return { g:"A+", medal:"gold",   label:"Gold Medal",   remark:"Outstanding! You have mastered the " + chLabel + " activities — every observation, equation and concept is at your fingertips. Keep this spark alive for the next chapter!" };
+        if (pct >= 80) return { g:"A",  medal:"gold",   label:"Gold Medal",   remark:"Excellent work! Your concepts are strong and clear. Revise the few questions you missed and you will be at the very top." };
+        if (pct >= 70) return { g:"B+", medal:"silver", label:"Silver Medal", remark:"Very good! You understand most of the activities well. A quick look at your wrong answers below will polish the remaining rough edges." };
+        if (pct >= 60) return { g:"B",  medal:"silver", label:"Silver Medal", remark:"Good effort! Your basics are in place. Focus on the activities listed in your mistake review and revise those reactions once more." };
+        if (pct >= 50) return { g:"C",  medal:"bronze", label:"Bronze Medal", remark:"Fair attempt — you are halfway there. Re-read the activities in the NCERT book, revise the activities daily, and these reactions will start feeling easy." };
+        if (pct >= 40) return { g:"D",  medal:"bronze", label:"Bronze Medal", remark:"You have made a start, but the concepts need more attention. Go through each activity slowly, note the observations and equations, and practise those activities again." };
+        return { g:"F", medal:"none", label:"Keep Practising", remark:"Study the activities one by one, learn from the explanations below, and practise each activity again. You will improve quickly." };
+      }
+      function medalSVG(kind){
+        if (kind === "none"){
+          return '<svg class="medal-svg" width="104" height="104" viewBox="0 0 104 104"><path d="M38 6l14 22M66 6L52 28" stroke="#8b7ff0" stroke-width="9" stroke-linecap="round"/><circle cx="52" cy="62" r="30" fill="#eae7ff" stroke="#8b7ff0" stroke-width="4"/><path d="M52 44l5.2 10.6 11.7 1.7-8.5 8.2 2 11.6L52 70.6l-10.4 5.5 2-11.6-8.5-8.2 11.7-1.7z" fill="#8b7ff0"/></svg>';
+        }
+        var fill = kind === "gold" ? "#ffd93b" : (kind === "silver" ? "#dfe6ee" : "#f0a35e");
+        var edge = kind === "gold" ? "#e8a91c" : (kind === "silver" ? "#aebdd0" : "#c97a2e");
+        var rib1 = kind === "gold" ? "#ff6fa5" : "#3aa7e8";
+        var rib2 = kind === "gold" ? "#3aa7e8" : "#ff6fa5";
+        return '<svg class="medal-svg" width="104" height="104" viewBox="0 0 104 104">' +
+          '<path d="M36 4l16 24" stroke="' + rib1 + '" stroke-width="10" stroke-linecap="round"/>' +
+          '<path d="M68 4L52 28" stroke="' + rib2 + '" stroke-width="10" stroke-linecap="round"/>' +
+          '<circle cx="52" cy="62" r="31" fill="' + fill + '" stroke="' + edge + '" stroke-width="4"/>' +
+          '<circle cx="52" cy="62" r="23" fill="none" stroke="' + edge + '" stroke-width="2" stroke-dasharray="4 4"/>' +
+          '<path d="M52 46l4.9 10 11 1.6-8 7.7 1.9 10.9L52 71l-9.8 5.2 1.9-10.9-8-7.7 11-1.6z" fill="' + edge + '"/></svg>';
+      }
+      function confetti(){
+        if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        var colors = ["#ff6fa5","#3aa7e8","#22bfa0","#ff9f43","#8b7ff0","#ffd93b"];
+        for (var i=0;i<70;i++){
+          var bit = document.createElement("span");
+          bit.className = "confetti-bit";
+          var sz = 6 + (i % 4) * 3;
+          bit.style.left = ((i * 53) % 100) + "vw";
+          bit.style.width = sz + "px";
+          bit.style.height = (i % 3 === 0 ? sz : sz * 0.45) + "px";
+          if (i % 4 === 0) bit.style.borderRadius = "50%";
+          bit.style.background = colors[i % colors.length];
+          bit.style.animationDuration = (2.4 + (i % 5) * 0.45) + "s";
+          bit.style.animationDelay = ((i % 10) * 0.09) + "s";
+          document.body.appendChild(bit);
+          (function(el){ setTimeout(function(){ el.remove(); }, 5200); })(bit);
+        }
+      }
+
+      $("submitBtn").addEventListener("click", function(){
+        var correct = 0;
+        for (var i=0;i<run.questions.length;i++){
+          if (run.answers[i] === run.questions[i].a) correct++;
+        }
+        var answered = 0;
+        for (var j=0;j<run.answers.length;j++) if (run.answers[j] >= 0) answered++;
+        var pctDone = Math.round((correct / 30) * 100);
+        var grDone = gradeFor(pctDone);
+        var rec = {
+          quizId: run.quiz.id,
+          serial: run.quiz.serial,
+          title: run.quiz.title,
+          name: student.name,
+          roll: student.roll,
+          photo: student.photo,
+          answers: run.answers.slice(),
+          correct: correct,
+          answered: answered,
+          grade: grDone.g,
+          remarks: grDone.remark,
+          percent: pctDone,
+          completedAt: new Date()
+        };
+        attempts[rec.quizId] = rec;
+        saveAttempt(rec);
+        renderReport(rec);
+        renderQuizList();
+      });
+
+      function renderReport(rec){
+        for (var qi=0; qi<QUIZZES.length; qi++) if (QUIZZES[qi].id === rec.quizId) currentQuiz = QUIZZES[qi];
+        if (!(rec.completedAt instanceof Date)) rec.completedAt = rec.completedAt ? new Date(rec.completedAt) : new Date();
+        var total = 30;
+        var pct = (typeof rec.percent === "number" ? rec.percent : Math.round((rec.correct / total) * 100));
+        var grComputed = gradeFor(pct);
+        var gr = { g: rec.grade || grComputed.g, medal: grComputed.medal, label: grComputed.label, remark: grComputed.remark };
+        $("reportQuizLine").textContent = "Quiz No. " + (rec.serial < 10 ? "0" : "") + rec.serial + " · " + rec.title + " · Quiz ID: " + rec.quizId;
+        $("medalZone").innerHTML = medalSVG(gr.medal);
+        if (rec.photo){
+          $("reportPhoto").innerHTML = '<img src="' + rec.photo + '" alt="Photo of ' + esc(rec.name) + '" />';
+        } else {
+          $("reportPhoto").innerHTML = "<span>" + esc(rec.name.charAt(0).toUpperCase()) + "</span>";
+        }
+        $("reportName").textContent = rec.name;
+        $("reportMeta").textContent = "Roll No. " + rec.roll + " · Completed on " + fmtDateTime(rec.completedAt);
+        $("reportGrade").textContent = gr.g;
+        $("reportScore").textContent = rec.correct;
+        $("reportPercent").textContent = pct + "% · " + gr.label;
+        $("statAnswered").textContent = rec.answered;
+        $("statUnanswered").textContent = total - rec.answered;
+        $("statCorrect").textContent = rec.correct;
+        $("statIncorrect").textContent = rec.answered - rec.correct;
+        $("reportRemarks").textContent = gr.remark;
+        showScreen("screen-report");
+        confetti();
+      }
+      $("reportHomeBtn").addEventListener("click", function(){ showScreen("screen-home"); });
+
+      /* ================= REVIEW WRONG ANSWERS ================= */
+      $("reviewBtn").addEventListener("click", function(){
+        var rec = attempts[currentQuiz ? currentQuiz.id : QUIZZES[0].id];
+        if (!rec) return;
+        var qs = window[(currentQuiz || QUIZZES[0]).questions];
+        var list = $("reviewList");
+        list.innerHTML = "";
+        var wrongCount = 0;
+        qs.forEach(function(item, i){
+          var yours = rec.answers[i];
+          if (yours === item.a) return; // only mistakes are shown
+          wrongCount++;
+          var div = document.createElement("div");
+          div.className = "review-item";
+          var yoursText = yours >= 0 ? item.opts[yours] : "Not answered (time ran out or skipped)";
+          div.innerHTML =
+            '<span class="q-tag">' + esc(item.act) + " · Question " + (i + 1) + "</span>" +
+            '<p class="rq">' + esc(item.q) + "</p>" +
+            '<div class="ans-row">' +
+              '<div class="ans-pill yours"><small>Your answer</small>' + esc(yoursText) + "</div>" +
+              '<div class="ans-pill right"><small>Correct answer</small>' + esc(item.opts[item.a]) + "</div>" +
+            "</div>" +
+            '<p class="expl"><b>Why?</b> ' + esc(item.why) + "</p>";
+          list.appendChild(div);
+        });
+        if (wrongCount === 0){
+          list.innerHTML = '<div class="panel all-correct"><h2 style="margin-bottom:6px;">Perfect Score!</h2><p class="lead" style="margin:0;">You answered every question correctly, so there is nothing to review here. Brilliant work!</p></div>';
+        }
+        showScreen("screen-review");
+      });
+      $("reviewHomeBtn").addEventListener("click", function(){ showScreen("screen-home"); });
+      $("reviewHomeTop").addEventListener("click", function(){ showScreen("screen-home"); });
+      $("reviewReportBtn").addEventListener("click", function(){
+        var rec = attempts[currentQuiz ? currentQuiz.id : QUIZZES[0].id];
+        if (rec) renderReport(rec);
+      });
+
+      /* ================= INIT ================= */
+      loadAttempts();
+      renderQuizList();
+      /* Loading screen: keep the test-tube animation visible briefly, then fade it out */
+      (function hideLoader(){
+        var loader = $("appLoader");
+        if (!loader) return;
+        var hide = function(){ loader.classList.add("hide"); setTimeout(function(){ if (loader.parentNode) loader.parentNode.removeChild(loader); }, 650); };
+        if (document.readyState === "complete") setTimeout(hide, 1500);
+        else window.addEventListener("load", function(){ setTimeout(hide, 1200); });
+        setTimeout(hide, 3200); // safety fallback so the app never stays stuck on Loading
+      })();
+    </script>
+  </body>
+</html>
