@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -1138,7 +1138,7 @@
           themeSweep.classList.remove("to-light", "to-dark", "is-playing");
         }, 1750);
       }
-      setTheme("dark"); // Open in dark (night) mode by default — students can toggle to day mode anytime.
+      setTheme("light"); // Open in light (day) mode by default — students can toggle to day mode anytime.
       themeToggle.addEventListener("click", function(){
         var cur = document.documentElement.getAttribute("data-theme");
         var next = cur === "dark" ? "light" : "dark";
