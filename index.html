@@ -1066,6 +1066,16 @@
           focus: "activities, indicators, pH and salts",
           addedOn: "2 Dec 2026",
           questions: "QUESTIONS_CH2"
+        },
+        {
+          id: "CH03-Q01",
+          serial: 3,
+          title: "Metals and Non-metals — Activity Quiz",
+          chapter: "Chapter 3",
+          topic: "Metals and Non-metals",
+          focus: "activities, reactivity series, extraction and corrosion",
+          addedOn: "4 Dec 2026",
+          questions: "QUESTIONS_CH3"
         }
       ];
 
@@ -1113,9 +1123,11 @@
       */
       var TOPPERS = {
         "CH01-Q01": [
-          { name: "Sarthak", roll: 17, score: "27/30", grade: "A+", percent: 90, completedOn: "2 Dec 2026 at 3:27 pm", reportImage: "assets/report-ch01-q01-sarthak.jpg"  },
-        ],
-        "CH02-Q01": []
+          { name: "Sarthak", roll: 17, score: "27/30", grade: "A+", percent: 90, completedOn: "2 Dec 2026 at 3:27 pm", reportImage: "assets/report-ch01-q01-sarthak.jpg"}],
+        "CH02-Q01": [
+          {  name: "Sagar Sinha", roll: 10, score: "28/30", grade: "A+", percent: 93, completedOn: "3 Dec 2026 at 11:42 am", reportImage: "assets/report-ch01-q01-sagar.jpg" },
+          {  name: "Khushi Kumari", roll: 14, score: "28/30", grade: "A+", percent: 93, completedOn: "3 Dec 2026 at 12:12 pm", reportImage: "assets/report-ch01-q01-khushi.jpg" }],
+        "CH03-Q01": []
       };
 
       var QUESTIONS_CH1 = [
@@ -1302,6 +1314,99 @@
         { act:"Chapter 2 · pH in Daily Life", q:"A farmer treats soil that is too acidic for good plant growth by adding —",
           opts:["Common salt","Quicklime / slaked lime / chalk","Vinegar","Gypsum crystals only for colour"], a:1,
           why:"Plants grow best at pH close to 7. Quicklime, slaked lime or chalk (calcium carbonate) are bases that neutralise excess acidity in the soil." }
+      ];
+
+      var QUESTIONS_CH3 = [
+        { act:"Activity 3.1 · Malleability", q:"When small pieces of iron, zinc, lead and copper are beaten with a hammer on a block of iron, they flatten into thin sheets instead of breaking. This property of metals is called —",
+          opts:["Ductility","Malleability","Sonority","Brittleness"], a:1,
+          why:"Metals can be beaten into thin sheets — this property is called malleability. Gold and silver are the most malleable metals." },
+        { act:"Activity 3.1 · Malleability", q:"In the same activity, pieces of coal (carbon) and sulphur, when beaten with a hammer —",
+          opts:["Flatten into thin sheets","Stretch into wires","Crumble into a powder","Melt and stick together"], a:2,
+          why:"Non-metals are brittle — they break into pieces or crumble into powder when hammered. They are neither malleable nor ductile." },
+        { act:"Chapter 3 · Ductility", q:"The property of metals by which they can be drawn into thin wires is called ductility. The most ductile metal — 1 gram of which can be drawn into a wire about 2 km long — is —",
+          opts:["Copper","Aluminium","Iron","Gold"], a:3,
+          why:"Gold is the most ductile metal. Ductility is why copper and aluminium are drawn into wires for electrical cables." },
+        { act:"Activity 3.2 · Metals Conduct Electricity", q:"In the circuit of Activity 3.2, the bulb glows when a metal wire is connected between the terminals, because metals —",
+          opts:["Produce electricity themselves","Are good conductors of electricity","Are good insulators","Get magnetised in a circuit"], a:1,
+          why:"Metals are good conductors of electricity, so current flows and the bulb glows. That is why electric wires are made of copper and aluminium." },
+        { act:"Chapter 3 · Conducting Non-metal", q:"Which non-metal is a good conductor of electricity and is used for making electrodes?",
+          opts:["Sulphur","Graphite (carbon)","Iodine","Diamond (carbon)"], a:1,
+          why:"Graphite is the non-metal that conducts electricity — an exception. Diamond, another form of carbon, does not conduct but is the hardest natural substance." },
+        { act:"Activity 3.3 · Metals Conduct Heat", q:"In Activity 3.3, a pin is fixed with wax near one end of an aluminium (or copper) rod and the free end is heated. After some time the pin falls off because —",
+          opts:["The rod melts and bends","The metal conducts heat to the wax, which melts","The wax evaporates in air","The pin expands and slips"], a:1,
+          why:"Metals are good conductors of heat. Heat travels along the rod, melts the wax and the pin falls. Silver and copper are the best heat conductors; lead and mercury are comparatively poor." },
+        { act:"Chapter 3 · Exceptions", q:"The only metal that is a liquid at room temperature, used in thermometers, is —",
+          opts:["Gallium","Bromine","Mercury","Sodium"], a:2,
+          why:"Mercury is a metal that is liquid at room temperature. (Bromine is a liquid too, but it is a non-metal. Gallium and caesium melt just above room temperature — in the palm of the hand.)" },
+        { act:"Chapter 3 · Soft Metals", q:"Sodium and potassium are unusual metals because they are so soft that they can be —",
+          opts:["Dissolved in cold water without reacting","Cut with a knife","Beaten into powder","Drawn into wires by hand"], a:1,
+          why:"Sodium and potassium are soft metals that can be cut with a knife. Most other metals are hard, though hardness varies from metal to metal." },
+        { act:"Chapter 3 · Lustre", q:"Metals generally have a shiny appearance called metallic lustre. Which non-metal is an exception and also has a lustrous (shiny) appearance?",
+          opts:["Iodine","Sulphur","Phosphorus","Chlorine"], a:0,
+          why:"Iodine is a non-metal with a lustrous appearance. Freshly cut metals shine, but often tarnish in air due to oxide or other coatings." },
+        { act:"Activity 3.5 · Metal Oxides", q:"Magnesium oxide formed by burning magnesium is dissolved in water, and the solution turns red litmus blue. This shows that metal oxides are generally —",
+          opts:["Acidic in nature","Neutral in nature","Basic in nature","Sweet in taste"], a:2,
+          why:"Metal oxides are basic in nature — MgO + H₂O gives Mg(OH)₂, which turns red litmus blue. Most metal oxides are insoluble in water; a few like Na₂O and K₂O dissolve." },
+        { act:"Chapter 3 · Amphoteric Oxides", q:"Aluminium oxide reacts with both hydrochloric acid and sodium hydroxide. Such metal oxides that react with both acids and bases are called —",
+          opts:["Neutral oxides","Amphoteric oxides","Acidic oxides","Peroxides"], a:1,
+          why:"Al₂O₃ + 6HCl → 2AlCl₃ + 3H₂O and Al₂O₃ + 2NaOH → 2NaAlO₂ + H₂O. Aluminium oxide and zinc oxide are amphoteric oxides." },
+        { act:"Activity 3.6 · Metals + Water", q:"Sodium is stored under kerosene because it —",
+          opts:["Evaporates quickly in air","Reacts so violently with air and water that it catches fire","Turns black in sunlight","Melts at room temperature"], a:1,
+          why:"Sodium (and potassium) react violently with cold water — 2Na + 2H₂O → 2NaOH + H₂↑ + heat. The heat evolved ignites the hydrogen, so these metals are stored in kerosene." },
+        { act:"Activity 3.6 · Metals + Water", q:"Calcium reacts with water less violently than sodium, and the metal starts floating because —",
+          opts:["Calcium is lighter than water","Bubbles of hydrogen gas formed stick to the surface of the metal","Calcium oxide formed is very light","Water becomes hot and pushes it up"], a:1,
+          why:"Ca + 2H₂O → Ca(OH)₂ + H₂↑. The hydrogen bubbles stick to the calcium, making it float. The heat evolved is not enough to ignite the hydrogen." },
+        { act:"Activity 3.7 · Iron + Steam", q:"Iron does not react with cold or hot water, but it reacts with steam to form —",
+          opts:["Fe₂O₃ and hydrogen","Fe₃O₄ (magnetite) and hydrogen","Fe(OH)₃ and oxygen","No product — iron never reacts with water in any form"], a:1,
+          why:"3Fe + 4H₂O(g) → Fe₃O₄ + 4H₂↑. Aluminium and zinc also react only with steam, while lead, copper, silver and gold do not react with water at all." },
+        { act:"Activity 3.8 · Metals + Dilute Acid", q:"In Activity 3.8, magnesium, aluminium, zinc and iron are added separately to dilute hydrochloric acid. The rate of formation of bubbles (fastest to slowest) is —",
+          opts:["Fe > Zn > Al > Mg","Mg > Al > Zn > Fe","Zn > Mg > Fe > Al","Al > Mg > Zn > Fe"], a:1,
+          why:"The speed of bubbling shows the reactivity: Mg reacts fastest, then Al, then Zn, and Fe the slowest. Temperature rise is also highest for magnesium." },
+        { act:"Activity 3.8 · Metals + Dilute Acid", q:"When copper is added to dilute hydrochloric acid, no bubbles are seen because copper —",
+          opts:["Is a very hard metal","Dissolves silently in the acid","Lies below hydrogen in the reactivity series and cannot displace it","Forms a protective oxide layer in water"], a:2,
+          why:"Metals below hydrogen in the reactivity series (Cu, Ag, Au) cannot displace hydrogen from dilute acids, so no reaction takes place." },
+        { act:"Activity 3.9 · Displacement Reaction", q:"An iron nail is kept in blue copper sulphate solution for some time. The observation is —",
+          opts:["The blue colour intensifies and the nail dissolves","The blue colour fades and a brown coating of copper forms on the nail","Green bubbles of gas are released","No change is seen at all"], a:1,
+          why:"Fe + CuSO₄ → FeSO₄ + Cu. Iron is more reactive than copper, so it displaces copper. The blue colour fades as pale-green FeSO₄ forms, and copper coats the nail." },
+        { act:"Activity 3.9 · Displacement Reaction", q:"A copper wire is dipped in ferrous sulphate (iron sulphate) solution. What happens?",
+          opts:["The solution turns blue","Iron metal deposits on the wire","No reaction takes place","Hydrogen gas is evolved"], a:2,
+          why:"Copper is less reactive than iron, so it cannot displace iron from FeSO₄. A more reactive metal always displaces a less reactive metal from its salt solution." },
+        { act:"Chapter 3 · Reactivity Series", q:"In the reactivity series, the most reactive metal placed at the top is —",
+          opts:["Sodium","Calcium","Potassium","Magnesium"], a:2,
+          why:"The order is K > Na > Ca > Mg > Al > Zn > Fe > Pb > H > Cu > Ag > Au. Potassium is the most reactive, gold the least." },
+        { act:"Chapter 3 · Aqua Regia", q:"Aqua regia, the freshly prepared mixture that can dissolve even gold, is a mixture of concentrated hydrochloric acid and concentrated nitric acid in the ratio —",
+          opts:["1 : 3","3 : 1","1 : 1","2 : 1"], a:1,
+          why:"Aqua regia = conc. HCl : conc. HNO₃ = 3 : 1. It is a highly corrosive, fuming liquid — one of the few reagents able to dissolve gold and platinum." },
+        { act:"Chapter 3 · Ionic Compounds", q:"Solid sodium chloride does not conduct electricity, but molten sodium chloride and its aqueous solution do, because —",
+          opts:["In the solid, the ions are not free to move; in molten or solution form they are free","Solid NaCl has no ions at all","Water creates new ions in the salt","Melting converts NaCl into a metal"], a:0,
+          why:"In solid ionic compounds, Na⁺ and Cl⁻ ions are held in fixed positions by strong forces. On melting or dissolving, the ions become free to move and carry current." },
+        { act:"Chapter 3 · Ionic Compounds", q:"Ionic compounds like NaCl and CaCl₂ have very high melting and boiling points because —",
+          opts:["They contain covalent bonds that are very long","A large amount of heat energy is needed to break the strong inter-ionic attraction","They are made of heavy atoms only","They dissolve easily in kerosene"], a:1,
+          why:"Strong electrostatic forces hold oppositely charged ions together in ionic compounds, so a lot of energy is needed to break them. They are generally soluble in water but insoluble in kerosene and petrol." },
+        { act:"Chapter 3 · Occurrence of Metals", q:"Metals found in the free (native) state in nature, because they are very unreactive, are —",
+          opts:["Sodium and potassium","Iron and zinc","Gold and platinum","Aluminium and magnesium"], a:2,
+          why:"Gold, silver and platinum occur free in nature. Highly reactive metals like K, Na, Ca, Mg and Al are extracted by electrolysis of their molten ores/compounds." },
+        { act:"Chapter 3 · Roasting", q:"Heating a sulphide ore strongly in the presence of excess air to convert it into the metal oxide is called —",
+          opts:["Calcination","Roasting","Smelting","Refining"], a:1,
+          why:"2ZnS + 3O₂ —heat→ 2ZnO + 2SO₂. Roasting is done for sulphide ores; the oxide is then easily reduced to the metal with carbon." },
+        { act:"Chapter 3 · Calcination", q:"When zinc carbonate (calamine ore) is heated strongly in the absence (or limited supply) of air, it decomposes as ZnCO₃ → ZnO + CO₂. This process is called —",
+          opts:["Roasting","Galvanisation","Calcination","Electrolysis"], a:2,
+          why:"Calcination converts carbonate ores into oxides by heating in limited air. Roasting, in contrast, is for sulphide ores and uses excess air." },
+        { act:"Chapter 3 · Thermite Reaction", q:"The reaction Fe₂O₃ + 2Al → 2Fe + Al₂O₃ + heat is used for joining railway tracks (welding) because —",
+          opts:["Aluminium is cheaper than iron","The large heat released melts the iron formed, which fills the joints","Aluminium prevents rusting of the tracks","It produces aluminium metal for the tracks"], a:1,
+          why:"This is the thermite reaction — a displacement reaction in which aluminium (more reactive) reduces iron(III) oxide. The heat evolved is so large that the iron is produced in the molten state." },
+        { act:"Chapter 3 · Electrolytic Refining", q:"In the electrolytic refining of copper, the anode is made of impure copper and the cathode of pure copper. On passing current —",
+          opts:["Pure copper dissolves and impure copper deposits","Pure metal deposits at the cathode, and impurities collect below the anode as anode mud","Copper is deposited at the anode","No transfer of metal takes place"], a:1,
+          why:"Cu²⁺ ions from the acidified copper sulphate electrolyte deposit as pure copper on the cathode; an equal amount of impure copper dissolves from the anode. Gold and silver are recovered from the anode mud." },
+        { act:"Chapter 3 · Corrosion", q:"The brown flaky substance formed on iron kept in moist air — rust — is chemically —",
+          opts:["Fe₃O₄","Fe(OH)₂","Hydrated iron(III) oxide, Fe₂O₃·xH₂O","Iron carbonate"], a:2,
+          why:"Rust is hydrated iron(III) oxide, Fe₂O₃·xH₂O. Rusting needs both air and water, and it weakens iron articles — it is prevented by painting, oiling, greasing or galvanisation." },
+        { act:"Chapter 3 · Corrosion", q:"Silver articles turn black after some time in air, and copper vessels develop a green coating. The black coating on silver is due to —",
+          opts:["Silver oxide","Silver sulphide formed by reaction with sulphur in the air","Silver carbonate","Soot from the air"], a:1,
+          why:"Silver reacts with sulphur compounds in air to form black Ag₂S. The green coating on copper is basic copper carbonate, CuCO₃·Cu(OH)₂." },
+        { act:"Chapter 3 · Alloys", q:"Solder, used for welding electrical wires together, is an alloy of lead and tin chosen because it —",
+          opts:["Is very hard and strong","Has a low melting point","Does not conduct electricity","Is cheaper than pure copper"], a:1,
+          why:"Solder (Pb + Sn) melts at a low temperature, so it joins wires without melting them. Other alloys: brass = Cu + Zn, bronze = Cu + Sn, stainless steel = Fe + Ni + Cr." }
       ];
 
       /* ================= STATE ================= */
