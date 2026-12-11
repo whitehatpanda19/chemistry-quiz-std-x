@@ -890,7 +890,7 @@
             <li><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></span><p><b>30 seconds per question.</b><br /><small>When the timer ends, the next question comes up automatically. Total time: 15 minutes.</small></p></li>
             <li><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M19 12H5m6-7l-7 7 7 7"/></svg></span><p><b>No going back.</b><br /><small>Once you move to the next question, you cannot change the previous answer.</small></p></li>
             <li><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M12 3l2.5 5.5L20 9.5l-4 4 1 5.7L12 16.7 7 19.2 8 13.5 4 9.5l5.5-1z"/></svg></span><p><b>Only ONE attempt.</b><br /><small>After you submit, this quiz is locked for you. Your report card will show your score, grade and a medal.</small></p></li>
-            <li><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><p><b>Screenshot your report card</b> at the end and share it in the class WhatsApp group.<br /><small>Do not refresh or close this page while the quiz is running.</small></p></li>
+            <li><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><p><b>Screenshot your report card</b> at the end and share it in the class WhatsApp group.<br /><small>If you refresh or close the page, the quiz resumes from the same question — and the timer keeps running, so refreshing does not give you extra time.</small></p></li>
           </ul>
           <button class="btn big mint" type="button" id="startQuizBtn">I'm Ready — Start the Quiz!</button>
           <p style="text-align:center; margin:14px 0 0;"><button class="btn ghost" type="button" id="instrBack">Back</button></p>
@@ -1106,6 +1106,16 @@
           focus: "tetravalency, hydrocarbons, functional groups, ethanol, ethanoic acid and soaps",
           addedOn: "10 Dec 2026",
           questions: "QUESTIONS_CH4_Q2"
+        },
+        {
+          id: "CH03-Q03",
+          serial: 7,
+          title: "Metals and Non-metals — Activity Quiz 3",
+          chapter: "Chapter 3",
+          topic: "Metals and Non-metals",
+          focus: "physical and chemical properties, reactivity, ionic compounds, ores, extraction, corrosion and alloys",
+          addedOn: "11 Dec 2026",
+          questions: "QUESTIONS_CH3_Q3"
         }
       ];
 
@@ -1162,9 +1172,11 @@
           {  name: "Love kumar sah", roll: 12, score: "28/30", grade: "A+", percent: 93, completedOn: "5 Dec 2026 at 9:45 am", reportImage: "assets/report-ch03-q01-love.jpg" }],
         "CH03-Q02": [
           {  name: "Love kumar sah", roll: 12, score: "25/30", grade: "A", percent: 83, completedOn: "7 Dec 2026 at 5:39 pm", reportImage: "assets/report-ch03-q02-love.jpg" }],
+        "CH03-Q03": [],
         "CH04-Q01": [
           {  name: "Love Kumar", roll: 12, score: "29/30", grade: "A+", percent: 97, completedOn: "9 Dec 2026 at 8:27 pm", reportImage: "assets/report-ch04-q01-love.jpg" }],
-        "CH04-Q02": []
+        "CH04-Q02": [
+          {  name: "Love Kumar", roll: 12, score: "30/30", grade: "A+", percent: 100, completedOn: "10 Dec 2026 at 11:20 pm", reportImage: "assets/report-ch04-q02-love.jpg" }]
       };
 
       var QUESTIONS_CH1 = [
@@ -1539,6 +1551,99 @@
           why:"Stainless steel = iron + nickel + chromium. It is hard and rust-resistant. Brass is copper + zinc, and bronze is copper + tin." }
       ];
 
+      var QUESTIONS_CH3_Q3 = [
+        { act:"Chapter 3 · Malleability", q:"Which metal is the most malleable — it can be hammered into sheets so thin that light passes through them?",
+          opts:["Gold","Iron","Aluminium","Copper"], a:0,
+          why:"Gold is the most malleable metal, followed by silver. It can be beaten into gold leaf only about 0.0001 mm thick." },
+        { act:"Chapter 3 · Electrical Wires", q:"Copper, not silver, is used for household electrical wires mainly because copper is —",
+          opts:["A better conductor than silver","Almost as good a conductor as silver, but much cheaper and easily available","The only metal that conducts electricity","Harder than silver"], a:1,
+          why:"Silver is the best conductor, but it is costly. Copper is the next best conductor, cheap and easily available, so it is used for wires." },
+        { act:"Chapter 3 · Aluminium Uses", q:"Aluminium is used for making aeroplane parts and cooking utensils because it is —",
+          opts:["Heavy and hard","Light, strong, a good conductor of heat and does not rust easily","The hardest metal","A liquid at room temperature"], a:1,
+          why:"Aluminium is light and strong, conducts heat well, and forms a protective oxide layer, so it does not rust like iron." },
+        { act:"Chapter 3 · Phosphorus", q:"White phosphorus is stored under water because it —",
+          opts:["Dissolves in water","Catches fire on exposure to air","Reacts with water to give hydrogen","Melts in air"], a:1,
+          why:"White phosphorus ignites spontaneously in air. It is kept under water to keep air away from it." },
+        { act:"Chapter 3 · Sulphur Uses", q:"Sulphur is used in the manufacture of —",
+          opts:["Sulphuric acid, fertilisers and gunpowder","Steel and glass only","Medicines only","Plastics only"], a:0,
+          why:"Sulphur is a raw material for sulphuric acid, and is also used in fertilisers, gunpowder, matches and the vulcanisation of rubber." },
+        { act:"Chapter 3 · Chlorine Uses", q:"Chlorine is used for —",
+          opts:["Making fertilisers only","Purifying drinking water and making bleaching powder","Making steel","Making glass only"], a:1,
+          why:"Chlorine kills germs in drinking water, and is used to make bleaching powder, PVC and many other chemicals." },
+        { act:"Chapter 3 · Diamond Uses", q:"Diamond is used for cutting glass and drilling rocks because it is —",
+          opts:["The hardest naturally occurring substance","A good conductor of electricity","Soft and slippery","Soluble in water"], a:0,
+          why:"Diamond has a rigid three-dimensional structure with each carbon bonded to four others, making it the hardest natural substance." },
+        { act:"Chapter 3 · Neutral Oxides", q:"Which of the following oxides is neutral — it is neither acidic nor basic?",
+          opts:["Carbon dioxide","Carbon monoxide","Sulphur dioxide","Sodium oxide"], a:1,
+          why:"Carbon monoxide (CO) and nitrous oxide (N₂O) are neutral oxides. CO₂ and SO₂ are acidic, and Na₂O is basic." },
+        { act:"Chapter 3 · Metals + Oxygen", q:"Which metal does not react with oxygen even on strong heating?",
+          opts:["Iron","Copper","Gold","Magnesium"], a:2,
+          why:"Gold and platinum are very unreactive and do not react with oxygen, water or dilute acids. They are found free in nature." },
+        { act:"Chapter 3 · Metals + Oxygen", q:"When iron is burnt in oxygen, the oxide formed is —",
+          opts:["Iron(II) oxide, FeO","Iron(III) oxide, Fe₂O₃","Iron(II,III) oxide, Fe₃O₄","Iron hydroxide, Fe(OH)₂"], a:2,
+          why:"3Fe + 2O₂ → Fe₃O₄. Iron burns in oxygen to give magnetic iron oxide, Fe₃O₄." },
+        { act:"Chapter 3 · Reactivity Series", q:"Which is the correct order of metals in decreasing order of reactivity?",
+          opts:["K > Na > Ca > Mg > Al","Al > Mg > Ca > Na > K","Na > K > Mg > Ca > Al","Ca > K > Na > Al > Mg"], a:0,
+          why:"The reactivity series starts K > Na > Ca > Mg > Al > Zn > Fe > Pb > H > Cu > Hg > Ag > Au, in decreasing order of reactivity." },
+        { act:"Chapter 3 · Displacement Reaction", q:"A copper strip is dipped in silver nitrate solution. What happens?",
+          opts:["No reaction","Copper displaces silver, and silver deposits on the copper strip","Silver displaces copper","Hydrogen gas is evolved"], a:1,
+          why:"Cu + 2AgNO₃ → Cu(NO₃)₂ + 2Ag. Copper is above silver in the reactivity series, so it displaces silver." },
+        { act:"Chapter 3 · Displacement Reaction", q:"A silver strip is dipped in blue copper sulphate solution. What happens?",
+          opts:["Silver displaces copper, and the solution turns colourless","No reaction — the solution stays blue","Copper deposits on the silver strip","Hydrogen gas is evolved"], a:1,
+          why:"Silver is below copper in the reactivity series, so it cannot displace copper from copper sulphate." },
+        { act:"Chapter 3 · Displacement Reaction", q:"An iron nail is dipped in zinc sulphate solution. What happens?",
+          opts:["Iron displaces zinc, and zinc deposits on the nail","No reaction","Zinc deposits on the nail and iron dissolves","Hydrogen gas is evolved"], a:1,
+          why:"Iron is below zinc in the reactivity series, so it cannot displace zinc from zinc sulphate." },
+        { act:"Chapter 3 · Displacement Reaction", q:"An aluminium strip is dipped in copper sulphate solution. What happens?",
+          opts:["No reaction","Aluminium displaces copper, and copper deposits on the strip","Copper displaces aluminium","Hydrogen gas is evolved"], a:1,
+          why:"2Al + 3CuSO₄ → Al₂(SO₄)₃ + 3Cu. Aluminium is above copper in the reactivity series, so it displaces copper." },
+        { act:"Chapter 3 · Metals + Dilute Acid", q:"Which metal reacts with dilute hydrochloric acid to give hydrogen gas most vigorously?",
+          opts:["Copper","Zinc","Magnesium","Iron"], a:2,
+          why:"Magnesium is more reactive than zinc and iron, so it reacts fastest with dilute acid. Copper, below hydrogen, does not react at all." },
+        { act:"Chapter 3 · Metals + Dilute Acid", q:"Nitric acid does not generally give hydrogen gas when a metal reacts with it, because nitric acid is —",
+          opts:["A weak acid","A strong oxidising agent that oxidises the hydrogen formed to water","A base","Insoluble in water"], a:1,
+          why:"HNO₃ oxidises the hydrogen gas formed to water, and is itself reduced to nitrogen oxides. Only magnesium and manganese give hydrogen with very dilute HNO₃." },
+        { act:"Chapter 3 · Ionic Compounds", q:"Which of the following is an ionic compound?",
+          opts:["Carbon dioxide","Sodium chloride","Methane","Water"], a:1,
+          why:"Sodium chloride is formed by transfer of electrons and is made of Na⁺ and Cl⁻ ions. Carbon dioxide, methane and water are covalent compounds." },
+        { act:"Chapter 3 · Ionic Compounds", q:"In the formation of calcium oxide, the calcium atom and the oxygen atom —",
+          opts:["Share two pairs of electrons","Calcium loses two electrons and oxygen gains two, forming Ca²⁺ and O²⁻","Both lose electrons","Both gain electrons"], a:1,
+          why:"Calcium (2,8,8,2) loses 2 electrons to form Ca²⁺, and oxygen (2,6) gains 2 to form O²⁻. The ions are held by strong electrostatic attraction." },
+        { act:"Chapter 3 · Ionic Compounds", q:"Which pair of ions is present in calcium chloride, CaCl₂?",
+          opts:["Ca²⁺ and two Cl⁻ ions","Ca⁺ and two Cl²⁻ ions","Ca²⁻ and two Cl⁺ ions","Ca⁺ and one Cl⁻ ion"], a:0,
+          why:"Calcium loses 2 electrons to form Ca²⁺, and each of the two chlorine atoms gains one electron to form Cl⁻. The formula is CaCl₂." },
+        { act:"Chapter 3 · Occurrence of Metals", q:"Bauxite, the ore from which aluminium is extracted, is an ore of —",
+          opts:["Aluminium oxide","Aluminium sulphide","Aluminium carbonate","Aluminium chloride"], a:0,
+          why:"Bauxite is mainly aluminium oxide, Al₂O₃. Aluminium is extracted from it by electrolysis of molten alumina." },
+        { act:"Chapter 3 · Occurrence of Metals", q:"Haematite, the main ore of iron, is —",
+          opts:["Iron oxide, Fe₂O₃","Iron sulphide","Iron carbonate","Iron chloride"], a:0,
+          why:"Haematite is Fe₂O₃, the chief ore of iron. It is reduced with carbon in a blast furnace to give iron." },
+        { act:"Chapter 3 · Occurrence of Metals", q:"Galena is the ore of —",
+          opts:["Zinc","Lead","Copper","Aluminium"], a:1,
+          why:"Galena is lead sulphide, PbS, the main ore of lead. Zinc blende (ZnS) is the ore of zinc." },
+        { act:"Chapter 3 · Occurrence of Metals", q:"Zinc blende, an ore of zinc, is —",
+          opts:["Zinc oxide","Zinc sulphide, ZnS","Zinc carbonate","Zinc chloride"], a:1,
+          why:"Zinc blende is zinc sulphide, ZnS. It is roasted in air to zinc oxide, which is then reduced with carbon to zinc." },
+        { act:"Chapter 3 · Extraction of Metals", q:"In the electrolytic extraction of aluminium, cryolite is added to alumina because it —",
+          opts:["Raises the melting point of alumina","Lowers the melting point of alumina and improves its electrical conductivity","Acts as a reducing agent","Removes impurities as slag"], a:1,
+          why:"Pure alumina melts at about 2050°C. Adding cryolite lowers its melting point, so electrolysis can be done at a lower temperature." },
+        { act:"Chapter 3 · Extraction of Metals", q:"Which metal CANNOT be obtained by reducing its oxide with carbon, and must be extracted by electrolysis?",
+          opts:["Zinc","Iron","Aluminium","Copper"], a:2,
+          why:"Aluminium holds oxygen too strongly for carbon to reduce its oxide. Highly reactive metals like Al, Na and Ca are extracted by electrolysis." },
+        { act:"Chapter 3 · Extraction of Metals", q:"Aluminium is used to extract manganese and chromium from their oxides because aluminium is —",
+          opts:["Less reactive than manganese and chromium","More reactive than manganese and chromium, and acts as a reducing agent","Cheaper than carbon","A good conductor of electricity"], a:1,
+          why:"Aluminium is above Mn and Cr in the reactivity series. It reduces their oxides, e.g. 3MnO₂ + 4Al → 3Mn + 2Al₂O₃ + heat, as in the thermite reaction." },
+        { act:"Chapter 3 · Electrolytic Refining", q:"In the electrolytic refining of copper, the impurities like gold and silver settle down below the anode as —",
+          opts:["Slag","Gangue","Anode mud","Flux"], a:2,
+          why:"Pure copper deposits on the cathode, and soluble impurities go into the solution, while insoluble impurities like gold and silver fall as anode mud." },
+        { act:"Chapter 3 · Corrosion", q:"Iron does not rust in —",
+          opts:["Moist air","Dry air, and in boiled distilled water covered with a layer of oil","Rain water","Salty sea water"], a:1,
+          why:"Rusting needs both air and moisture. In dry air there is no moisture, and in boiled water covered with oil there is no air, so iron does not rust." },
+        { act:"Chapter 3 · Alloys", q:"Brass, used for making utensils and musical instruments, is an alloy of —",
+          opts:["Copper and zinc","Copper and tin","Iron and carbon","Lead and tin"], a:0,
+          why:"Brass is copper + zinc. Bronze is copper + tin, solder is lead + tin, and stainless steel is iron + nickel + chromium." }
+      ];
+
       var QUESTIONS_CH4 = [
         { act:"Chapter 4 · Covalent Bonding", q:"Carbon forms covalent bonds because it —",
           opts:["Can easily lose its 4 valence electrons","Can easily gain 4 electrons","Shares its 4 valence electrons with other atoms","Has only 2 electrons in its outer shell"], a:2,
@@ -1800,6 +1905,54 @@
           } catch (e) { /* ignore corrupted or unavailable storage entry */ }
         });
       }
+      /* ================= IN-PROGRESS SAVE (anti-refresh) ====
+         The quiz state is saved to localStorage after every
+         answer, every question change and every second: question
+         number, answers so far, the answer picked on the current
+         question, student details, and — crucially — absolute
+         deadlines (totalEndsAt / questionEndsAt, in clock time),
+         not counts. On a refresh the app resumes from the saved
+         question with the time that is actually left, so going to
+         Q29 and refreshing cannot restart the quiz or reset the
+         timers. This is still per device/browser (localStorage),
+         like the one-attempt lock — clearing browser data or
+         switching devices would still start fresh. */
+      var PROGRESS_PREFIX = "chemquest_inprogress_";
+      function progressKey(quizId){ return PROGRESS_PREFIX + quizId; }
+      function getProgress(quizId){
+        try {
+          var raw = localStorage.getItem(progressKey(quizId));
+          if (!raw) return null;
+          var d = JSON.parse(raw);
+          if (!d || d.quizId !== quizId) return null;
+          return d;
+        } catch (e) { return null; }
+      }
+      function saveProgress(){
+        if (!run || !run.quiz) return;
+        var data = {
+          quizId: run.quiz.id,
+          idx: run.idx,
+          answers: run.answers.slice(),
+          selected: (typeof run.selected === "number" ? run.selected : null),
+          totalEndsAt: run.totalEndsAt,
+          questionEndsAt: run.questionEndsAt,
+          finished: !!run.finished,
+          readyToSubmit: !!run.readyToSubmit,
+          name: student.name, roll: student.roll, photo: student.photo,
+          savedAt: Date.now()
+        };
+        try {
+          localStorage.setItem(progressKey(run.quiz.id), JSON.stringify(data));
+        } catch (e) {
+          /* Photo may be too large for storage — save the quiz state
+             without it, so answers and timers are still protected. */
+          try { data.photo = null; localStorage.setItem(progressKey(run.quiz.id), JSON.stringify(data)); } catch (e2) {}
+        }
+      }
+      function clearProgress(quizId){
+        try { localStorage.removeItem(progressKey(quizId)); } catch (e) {}
+      }
       var student = { name:"", roll:"", photo:null };
       var currentQuiz = null;
       var run = null;           // active quiz run
@@ -1899,6 +2052,10 @@
                     '<button class="btn sky" type="button" data-report="' + qz.id + '">View Report Card</button>' +
                     '<button class="btn topper-btn" type="button" data-topper="' + qz.id + '">' + topperLabel + '</button></div>';
             html += '<p class="done-info">You have already completed this quiz.<br />Quiz ID: <b>' + esc(qz.id) + '</b> · Completed on <b>' + esc(fmtDateTime(done.completedAt)) + '</b><br />Student: <b>' + esc(done.name) + '</b> · Roll No. <b>' + esc(done.roll) + '</b> · Score: <b>' + done.correct + '/30</b></p>';
+          } else if (getProgress(qz.id)){
+            var prog = getProgress(qz.id);
+            html += '<div class="actions"><button class="btn" type="button" data-resume="' + qz.id + '">Resume Quiz — Q' + (Math.min(prog.idx, 29) + 1) + ' of 30</button><button class="btn topper-btn" type="button" data-topper="' + qz.id + '">' + topperLabel + '</button></div>';
+            html += '<p class="done-info">You started this quiz and left it at Question ' + (Math.min(prog.idx, 29) + 1) + ' of 30.<br />Refreshing does not restart it — the timer keeps running.</p>';
           } else {
             html += '<div class="actions"><button class="btn" type="button" data-start="' + qz.id + '">Start Quiz</button><button class="btn topper-btn" type="button" data-topper="' + qz.id + '">' + topperLabel + '</button><span class="hint" style="margin:0;">One attempt only — make it count!</span></div>';
           }
@@ -1912,6 +2069,12 @@
             var id = this.getAttribute("data-start");
             for (var k=0;k<QUIZZES.length;k++) if (QUIZZES[k].id === id) currentQuiz = QUIZZES[k];
             showScreen("screen-details");
+          });
+        }
+        var resumes = list.querySelectorAll("[data-resume]");
+        for (var ri=0;ri<resumes.length;ri++){
+          resumes[ri].addEventListener("click", function(){
+            resumeProgress(this.getAttribute("data-resume"));
           });
         }
         var reports = list.querySelectorAll("[data-report]");
@@ -2081,6 +2244,7 @@
 
       /* ================= QUIZ ENGINE ================= */
       function startQuiz(){
+        var now = Date.now();
         run = {
           quiz: currentQuiz,
           questions: window[currentQuiz.questions],
@@ -2089,20 +2253,97 @@
           selected: null,
           secondsLeft: QUESTION_SECONDS,
           totalLeft: QUESTION_SECONDS * 30,
-          finished: false
+          totalEndsAt: now + QUESTION_SECONDS * 30 * 1000,
+          questionEndsAt: now + QUESTION_SECONDS * 1000,
+          finished: false,
+          readyToSubmit: false
         };
         showScreen("screen-quiz");
         renderQuestion();
         qTimer = setInterval(tick, 1000);
+        saveProgress();
+      }
+      /* Resume a quiz that was left mid-way (e.g. after a refresh).
+         Returns true if a saved run was resumed or auto-submitted. */
+      function resumeProgress(quizId){
+        var saved = getProgress(quizId);
+        if (!saved) return false;
+        if (attempts[quizId]){ clearProgress(quizId); return false; }
+        var qz = null;
+        for (var k=0;k<QUIZZES.length;k++) if (QUIZZES[k].id === quizId) qz = QUIZZES[k];
+        if (!qz) return false;
+        currentQuiz = qz;
+        student.name = saved.name || "";
+        student.roll = saved.roll || "";
+        student.photo = saved.photo || null;
+        if ($("studentName")) $("studentName").value = student.name;
+        if ($("studentRoll")) $("studentRoll").value = student.roll;
+        var now = Date.now();
+        run = {
+          quiz: qz,
+          questions: window[qz.questions],
+          idx: Math.min(Math.max(saved.idx || 0, 0), 29),
+          answers: Array.isArray(saved.answers) ? saved.answers.slice() : [],
+          selected: (typeof saved.selected === "number" ? saved.selected : null),
+          secondsLeft: QUESTION_SECONDS,
+          totalLeft: QUESTION_SECONDS * 30,
+          totalEndsAt: saved.totalEndsAt,
+          questionEndsAt: saved.questionEndsAt,
+          finished: false,
+          readyToSubmit: !!saved.readyToSubmit
+        };
+        if (!run.totalEndsAt || now >= run.totalEndsAt){
+          /* Total time ran out while the page was closed — submit
+             with whatever was answered, unanswered counts as -1. */
+          for (var i=0;i<30;i++) if (run.answers[i] === undefined) run.answers[i] = -1;
+          run.finished = true;
+          submitRun();
+          return true;
+        }
+        if (saved.readyToSubmit || saved.finished){
+          for (var j=0;j<30;j++) if (run.answers[j] === undefined) run.answers[j] = -1;
+          finishRun();
+          return true;
+        }
+        /* The current question's 30 seconds may have run out while
+           the page was closed — mark it unanswered and move on.
+           The next question gets a fresh 30 seconds, but the total
+           15-minute deadline does not move. */
+        while (run.questionEndsAt && now >= run.questionEndsAt && run.idx < 29){
+          if (run.answers[run.idx] === undefined) run.answers[run.idx] = -1;
+          run.idx++;
+          run.selected = null;
+          run.questionEndsAt = now + QUESTION_SECONDS * 1000;
+        }
+        if (run.questionEndsAt && now >= run.questionEndsAt && run.idx === 29){
+          if (run.answers[run.idx] === undefined) run.answers[run.idx] = -1;
+          finishRun();
+          return true;
+        }
+        if (!run.questionEndsAt || now >= run.questionEndsAt) run.questionEndsAt = now + QUESTION_SECONDS * 1000;
+        showScreen("screen-quiz");
+        renderQuestion();
+        qTimer = setInterval(tick, 1000);
+        saveProgress();
+        return true;
       }
       $("startQuizBtn").addEventListener("click", startQuiz);
 
       function tick(){
         if (!run || run.finished) return;
-        run.secondsLeft--;
-        run.totalLeft--;
+        var now = Date.now();
+        run.totalLeft = Math.max(0, Math.ceil((run.totalEndsAt - now) / 1000));
+        run.secondsLeft = Math.max(0, Math.ceil((run.questionEndsAt - now) / 1000));
         updateTimers();
+        if (run.totalLeft <= 0){
+          for (var i=0;i<30;i++) if (run.answers[i] === undefined) run.answers[i] = -1;
+          run.finished = true;
+          clearInterval(qTimer);
+          submitRun();
+          return;
+        }
         if (run.secondsLeft <= 0) advance();
+        saveProgress();
       }
       function updateTimers(){
         var s = Math.max(0, run.secondsLeft);
@@ -2117,8 +2358,12 @@
       }
       function renderQuestion(){
         var item = run.questions[run.idx];
-        run.selected = null;
-        run.secondsLeft = QUESTION_SECONDS;
+        /* Do not reset the timer here — it runs from questionEndsAt,
+           set when the question was first shown (or resumed). */
+        if (!run.questionEndsAt) run.questionEndsAt = Date.now() + QUESTION_SECONDS * 1000;
+        var nowMs = Date.now();
+        run.totalLeft = Math.max(0, Math.ceil((run.totalEndsAt - nowMs) / 1000));
+        run.secondsLeft = Math.max(0, Math.ceil((run.questionEndsAt - nowMs) / 1000));
         $("qNow").textContent = run.idx + 1;
         $("progressFill").style.width = ((run.idx / run.questions.length) * 100) + "%";
         $("qTag").textContent = item.act;
@@ -2136,7 +2381,9 @@
             var all = box.querySelectorAll(".opt");
             for (var k=0;k<all.length;k++) all[k].classList.remove("selected");
             b.classList.add("selected");
+            saveProgress();
           });
+          if (run.selected === i) b.classList.add("selected");
           box.appendChild(b);
         });
         $("nextBtn").textContent = run.idx === run.questions.length - 1 ? "Finish Quiz" : "Next Question";
@@ -2150,13 +2397,18 @@
           return;
         }
         run.idx++;
+        run.selected = null;
+        run.questionEndsAt = Date.now() + QUESTION_SECONDS * 1000;
         renderQuestion();
+        saveProgress();
       }
       $("nextBtn").addEventListener("click", advance);
 
       function finishRun(){
         run.finished = true;
+        run.readyToSubmit = true;
         clearInterval(qTimer);
+        saveProgress();
         var answered = 0;
         for (var i=0;i<run.answers.length;i++) if (run.answers[i] >= 0) answered++;
         $("miniAnswered").textContent = answered;
@@ -2209,7 +2461,9 @@
         }
       }
 
-      $("submitBtn").addEventListener("click", function(){
+      function submitRun(){
+        if (!run || !run.quiz) return;
+        clearInterval(qTimer);
         var correct = 0;
         for (var i=0;i<run.questions.length;i++){
           if (run.answers[i] === run.questions[i].a) correct++;
@@ -2235,9 +2489,11 @@
         };
         attempts[rec.quizId] = rec;
         saveAttempt(rec);
+        clearProgress(rec.quizId);
         renderReport(rec);
         renderQuizList();
-      });
+      }
+      $("submitBtn").addEventListener("click", submitRun);
 
       function renderReport(rec){
         for (var qi=0; qi<QUIZZES.length; qi++) if (QUIZZES[qi].id === rec.quizId) currentQuiz = QUIZZES[qi];
@@ -2303,6 +2559,22 @@
       $("reviewReportBtn").addEventListener("click", function(){
         var rec = attempts[currentQuiz ? currentQuiz.id : QUIZZES[0].id];
         if (rec) renderReport(rec);
+      });
+
+      /* ================= ANTI-SAVE / ANTI-VIEW-SOURCE ============
+         Deterrent only — a static single-file site cannot truly
+         hide its source: view-source:, curl, and the browser menu
+         can still reach it. This only stops the easy routes
+         students actually use: right-click Save As, Ctrl/Cmd+S,
+         Ctrl/Cmd+U, F12 and the DevTools shortcuts. */
+      document.addEventListener("contextmenu", function(ev){ ev.preventDefault(); });
+      document.addEventListener("dragstart", function(ev){ ev.preventDefault(); });
+      document.addEventListener("keydown", function(ev){
+        var k = ev.key ? ev.key.toLowerCase() : "";
+        if (ev.key === "F12"){ ev.preventDefault(); return; }
+        if ((ev.ctrlKey || ev.metaKey) && ["s", "u", "p"].indexOf(k) !== -1){ ev.preventDefault(); return; }
+        if ((ev.ctrlKey || ev.metaKey) && ev.shiftKey && ["i", "j", "c", "k"].indexOf(k) !== -1){ ev.preventDefault(); return; }
+        if (ev.metaKey && ev.altKey && ["i", "j", "c"].indexOf(k) !== -1){ ev.preventDefault(); return; }
       });
 
       /* ================= INIT ================= */
